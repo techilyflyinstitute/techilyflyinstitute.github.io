@@ -1,0 +1,3010 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Techily Fly Institute - Premier IT Training Institute in Bihar">
+    <meta name="keywords" content="IT institute, computer courses, programming, web development, Bihar">
+    <title>Techily Fly Institute | टेकिली फ्लाई इंस्टिट्यूट</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&family=Roboto:wght@300;400;500;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cyberPurple: '#8A2BE2',
+                        electricBlue: '#00BFFF',
+                    },
+                    fontFamily: {
+                        heading: ['Poppins', 'Noto Sans Devanagari', 'sans-serif'],
+                        body: ['Roboto', 'Inter', 'sans-serif'],
+                        hindi: ['Noto Sans Devanagari', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #8A2BE2 0%, #00BFFF 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #8A2BE2 0%, #00BFFF 100%);
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(138, 43, 226, 0.2);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #8A2BE2 0%, #00BFFF 100%);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 20px rgba(138, 43, 226, 0.3);
+        }
+        
+        .section-fade {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+        
+        .section-fade.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.8);
+            animation: fadeIn 0.3s;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .modal-content {
+            background-color: #fefefe;
+            margin: 5% auto;
+            padding: 20px;
+            border-radius: 20px;
+            max-width: 900px;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: slideDown 0.3s;
+        }
+        
+        @keyframes slideDown {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        .id-card {
+            background: linear-gradient(135deg, #8A2BE2 0%, #00BFFF 100%);
+            border-radius: 15px;
+            padding: 2px;
+        }
+        
+        .id-card-inner {
+            background: white;
+            border-radius: 13px;
+            padding: 20px;
+        }
+        
+        .loading {
+            display: none;
+            position: fixed;
+            z-index: 9999;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+        }
+        
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #8A2BE2;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .input-focus:focus {
+            border-color: #8A2BE2;
+            box-shadow: 0 0 0 3px rgba(138, 43, 226, 0.2);
+        }
+        
+        .quote-card {
+            background: linear-gradient(135deg, rgba(138, 43, 226, 0.05) 0%, rgba(0, 191, 255, 0.05) 100%);
+            border-left: 4px solid #8A2BE2;
+        }
+        
+        @media print {
+            .no-print { display: none !important; }
+            .id-card { page-break-inside: avoid; }
+        }
+    </style>
+<script src="https://sites.super.myninja.ai/_assets/ninja-daytona-script.js"></script>
+</head>
+<body class="font-body bg-white text-black">
+    <!-- Loading Spinner -->
+    <div class="loading" id="loading">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 bg-white/95 backdrop-blur-md shadow-lg z-50 no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex items-center space-x-3">
+                    <div class="w-12 h-12 gradient-bg rounded-xl flex items-center justify-center">
+                        <i class="fas fa-rocket text-white text-xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="font-heading font-bold text-lg text-black">Techily Fly Institute</h1>
+                        <p class="font-hindi text-sm text-cyberPurple">टेकिली फ्लाई इंस्टिट्यूट</p>
+                    </div>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="font-heading font-medium text-black hover:text-cyberPurple transition">Home</a>
+                    <a href="#courses" class="font-heading font-medium text-black hover:text-cyberPurple transition">Courses</a>
+                    <a href="#register" class="font-heading font-medium text-black hover:text-cyberPurple transition">Register</a>
+                    <a href="#verify" class="font-heading font-medium text-black hover:text-cyberPurple transition">Verify</a>
+                    <a href="#id-cards" class="font-heading font-medium text-black hover:text-cyberPurple transition">Student ID Card</a>
+                    <a href="#teacher-id-cards" class="font-heading font-medium text-black hover:text-cyberPurple transition">Teacher ID Card</a>
+                    <a href="#contact" class="font-heading font-medium text-black hover:text-cyberPurple transition">Contact</a>
+                    <a href="#register" class="btn-primary px-6 py-3 rounded-full text-white font-heading font-semibold">
+                        Enroll Now
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button class="md:hidden text-black" onclick="toggleMobileMenu()">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="hidden md:hidden bg-white border-t">
+            <div class="px-4 py-4 space-y-3">
+                <a href="#home" class="block font-heading font-medium text-black hover:text-cyberPurple py-2" onclick="closeMobileMenu()">Home</a>
+                <a href="#courses" class="block font-heading font-medium text-black hover:text-cyberPurple py-2" onclick="closeMobileMenu()">Courses</a>
+                <a href="#register" class="block font-heading font-medium text-black hover:text-cyberPurple py-2" onclick="closeMobileMenu()">Register</a>
+                <a href="#verify" class="block font-heading font-medium text-black hover:text-cyberPurple py-2" onclick="closeMobileMenu()">Verify</a>
+                <a href="#id-cards" class="block font-heading font-medium text-black hover:text-cyberPurple py-2" onclick="closeMobileMenu()">ID Cards</a>
+                <a href="#contact" class="block font-heading font-medium text-black hover:text-cyberPurple py-2" onclick="closeMobileMenu()">Contact</a>
+                <a href="#register" class="block btn-primary px-6 py-3 rounded-full text-white font-heading font-semibold text-center" onclick="closeMobileMenu()">
+                    Enroll Now
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen flex items-center pt-20 bg-gradient-to-br from-purple-50 via-white to-blue-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="section-fade">
+                    <span class="inline-block px-4 py-2 bg-purple-100 text-cyberPurple rounded-full text-sm font-semibold mb-6">
+                        🚀 Transform Your Career with IT Skills
+                    </span>
+                    <h1 class="font-heading font-extrabold text-4xl md:text-6xl text-black mb-6 leading-tight">
+                        Learn <span class="gradient-text">Future-Ready</span> Technology Skills
+                    </h1>
+                    <p class="font-body text-lg text-gray-600 mb-8 leading-relaxed">
+                        Join Techily Fly Institute - Bihar's premier IT training center. Master cutting-edge courses from Web Development to AI & Automation with hands-on practical training.
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="#register" class="btn-primary px-8 py-4 rounded-full text-white font-heading font-semibold text-lg inline-flex items-center">
+                            <i class="fas fa-user-plus mr-2"></i> Enroll Now
+                        </a>
+                        <a href="#verify" class="px-8 py-4 rounded-full border-2 border-cyberPurple text-cyberPurple font-heading font-semibold text-lg hover:bg-cyberPurple hover:text-white transition inline-flex items-center">
+                            <i class="fas fa-certificate mr-2"></i> Verify Certificate
+                        </a>
+                    </div>
+                    <div class="mt-10 flex items-center gap-8">
+                        <div class="text-center">
+                            <div class="font-heading font-bold text-3xl text-cyberPurple">12+</div>
+                            <div class="font-body text-gray-600">Courses</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="font-heading font-bold text-3xl text-cyberPurple">500+</div>
+                            <div class="font-body text-gray-600">Students</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="font-heading font-bold text-3xl text-cyberPurple">95%</div>
+                            <div class="font-body text-gray-600">Placement</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="section-fade">
+                    <div class="relative">
+                        <div class="absolute -inset-4 gradient-bg rounded-3xl opacity-20 blur-2xl"></div>
+                        <div class="relative bg-white rounded-3xl shadow-2xl p-8">
+                            <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=600" alt="Students Learning" class="w-full h-80 object-cover rounded-2xl">
+                            <div class="mt-6 flex items-center justify-between">
+                                <div class="flex items-center">
+                                    <div class="w-10 h-10 bg-green-500 rounded-full flex items-center justify-center">
+                                        <i class="fas fa-check text-white"></i>
+                                    </div>
+                                    <span class="ml-3 font-heading font-medium">Certified Courses</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <div class="w-10 h-10 bg-blue-500 rounded-full flex items-center justify-center">
+                                        <i class="fas fa-laptop-code text-white"></i>
+                                    </div>
+                                    <span class="ml-3 font-heading font-medium">Practical Training</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Institute -->
+    <section id="about" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 section-fade">
+                <span class="inline-block px-4 py-2 bg-purple-100 text-cyberPurple rounded-full text-sm font-semibold mb-4">
+                    About Us
+                </span>
+                <h2 class="font-heading font-bold text-3xl md:text-5xl text-black mb-4">
+                    Empowering Students with <span class="gradient-text">IT Excellence</span>
+                </h2>
+                <p class="font-body text-lg text-gray-600 max-w-3xl mx-auto">
+                    Techily Fly Institute is committed to providing quality IT education and preparing students for successful careers in the technology sector.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8 section-fade">
+                <div class="bg-gradient-to-br from-purple-50 to-white p-8 rounded-2xl card-hover border border-purple-100">
+                    <div class="w-16 h-16 gradient-bg rounded-2xl flex items-center justify-center mb-6">
+                        <i class="fas fa-bullseye text-white text-2xl"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-xl text-black mb-4">Our Mission</h3>
+                    <p class="font-body text-gray-600 leading-relaxed">
+                        To provide affordable, practical, and industry-relevant IT education that empowers students with skills for the modern workforce.
+                    </p>
+                </div>
+
+                <div class="bg-gradient-to-br from-blue-50 to-white p-8 rounded-2xl card-hover border border-blue-100">
+                    <div class="w-16 h-16 gradient-bg rounded-2xl flex items-center justify-center mb-6">
+                        <i class="fas fa-eye text-white text-2xl"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-xl text-black mb-4">Our Vision</h3>
+                    <p class="font-body text-gray-600 leading-relaxed">
+                        To become Bihar's leading IT training institute, recognized for producing skilled professionals ready for the global technology market.
+                    </p>
+                </div>
+
+                <div class="bg-gradient-to-br from-purple-50 to-white p-8 rounded-2xl card-hover border border-purple-100">
+                    <div class="w-16 h-16 gradient-bg rounded-2xl flex items-center justify-center mb-6">
+                        <i class="fas fa-graduation-cap text-white text-2xl"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-xl text-black mb-4">Career Focus</h3>
+                    <p class="font-body text-gray-600 leading-relaxed">
+                        Every course is designed with career outcomes in mind, ensuring students gain skills that lead to employment and entrepreneurship.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Course Preview -->
+    <section id="course-preview" class="py-20 bg-gradient-to-br from-purple-50 via-white to-blue-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 section-fade">
+                <span class="inline-block px-4 py-2 bg-purple-100 text-cyberPurple rounded-full text-sm font-semibold mb-4">
+                    Our Courses
+                </span>
+                <h2 class="font-heading font-bold text-3xl md:text-5xl text-black mb-4">
+                    Explore <span class="gradient-text">Popular Courses</span>
+                </h2>
+                <p class="font-body text-lg text-gray-600 max-w-3xl mx-auto">
+                    Choose from our wide range of industry-relevant courses designed to launch your IT career.
+                </p>
+            </div>
+
+            <div id="coursePreviewGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Dynamic course cards will be loaded here -->
+                <div class="bg-white rounded-2xl shadow-lg p-6 card-hover">
+                    <div class="animate-pulse">
+                        <div class="h-48 bg-gray-200 rounded-xl mb-4"></div>
+                        <div class="h-6 bg-gray-200 rounded mb-3"></div>
+                        <div class="h-4 bg-gray-200 rounded mb-2"></div>
+                        <div class="h-4 bg-gray-200 rounded w-2/3"></div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl shadow-lg p-6 card-hover">
+                    <div class="animate-pulse">
+                        <div class="h-48 bg-gray-200 rounded-xl mb-4"></div>
+                        <div class="h-6 bg-gray-200 rounded mb-3"></div>
+                        <div class="h-4 bg-gray-200 rounded mb-2"></div>
+                        <div class="h-4 bg-gray-200 rounded w-2/3"></div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl shadow-lg p-6 card-hover">
+                    <div class="animate-pulse">
+                        <div class="h-48 bg-gray-200 rounded-xl mb-4"></div>
+                        <div class="h-6 bg-gray-200 rounded mb-3"></div>
+                        <div class="h-4 bg-gray-200 rounded mb-2"></div>
+                        <div class="h-4 bg-gray-200 rounded w-2/3"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-12 section-fade">
+                <a href="#courses" class="btn-primary px-8 py-4 rounded-full text-white font-heading font-semibold text-lg inline-flex items-center">
+                    View All Courses <i class="fas fa-arrow-right ml-2"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Join Us -->
+    <section id="why-join" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 section-fade">
+                <span class="inline-block px-4 py-2 bg-purple-100 text-cyberPurple rounded-full text-sm font-semibold mb-4">
+                    Why Choose Us
+                </span>
+                <h2 class="font-heading font-bold text-3xl md:text-5xl text-black mb-4">
+                    Why <span class="gradient-text">Join Techily Fly</span>?
+                </h2>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8 section-fade">
+                <div class="text-center p-6">
+                    <div class="w-20 h-20 mx-auto gradient-bg rounded-full flex items-center justify-center mb-6">
+                        <i class="fas fa-certificate text-white text-3xl"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-xl text-black mb-3">Certified Courses</h3>
+                    <p class="font-body text-gray-600">Industry-recognized certifications that add value to your resume</p>
+                </div>
+
+                <div class="text-center p-6">
+                    <div class="w-20 h-20 mx-auto gradient-bg rounded-full flex items-center justify-center mb-6">
+                        <i class="fas fa-tools text-white text-3xl"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-xl text-black mb-3">Practical Training</h3>
+                    <p class="font-body text-gray-600">Hands-on projects and real-world experience with every course</p>
+                </div>
+
+                <div class="text-center p-6">
+                    <div class="w-20 h-20 mx-auto gradient-bg rounded-full flex items-center justify-center mb-6">
+                        <i class="fas fa-rupee-sign text-white text-3xl"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-xl text-black mb-3">Affordable Fees</h3>
+                    <p class="font-body text-gray-600">Quality education at prices that won't break the bank</p>
+                </div>
+
+                <div class="text-center p-6">
+                    <div class="w-20 h-20 mx-auto gradient-bg rounded-full flex items-center justify-center mb-6">
+                        <i class="fas fa-headset text-white text-3xl"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-xl text-black mb-3">24/7 Support</h3>
+                    <p class="font-body text-gray-600">Dedicated mentorship and career guidance throughout your journey</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Director Message -->
+    <section id="director" class="py-20 bg-gradient-to-br from-purple-50 via-white to-blue-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="section-fade">
+                    <div class="relative">
+                        <div class="absolute -inset-4 gradient-bg rounded-3xl opacity-20 blur-2xl"></div>
+                        <div class="relative bg-white rounded-3xl shadow-2xl p-8">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600" alt="Director" class="w-full h-96 object-cover rounded-2xl">
+                            <div class="mt-6 text-center">
+                                <h3 class="font-heading font-bold text-2xl text-black">AbdurRahman Ibn Ghufran</h3>
+                                <p class="font-body text-cyberPurple font-medium">Director, Techily Fly Institute</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-fade">
+                    <span class="inline-block px-4 py-2 bg-purple-100 text-cyberPurple rounded-full text-sm font-semibold mb-6">
+                        Director's Message
+                    </span>
+                    <h2 class="font-heading font-bold text-3xl md:text-4xl text-black mb-6">
+                        Building Tomorrow's <span class="gradient-text">Tech Leaders</span>
+                    </h2>
+                    <div class="quote-card p-6 rounded-xl mb-6">
+                        <p class="font-body text-lg text-gray-700 leading-relaxed italic">
+                            "At Techily Fly Institute, we believe that every student has the potential to excel in technology. Our mission is to unlock that potential through quality education, practical training, and unwavering support."
+                        </p>
+                    </div>
+                    <p class="font-body text-gray-600 leading-relaxed mb-6">
+                        With years of experience in the IT industry, I understand the skills that employers seek. Our curriculum is designed to bridge the gap between theoretical knowledge and industry requirements. We don't just teach courses; we build careers.
+                    </p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 gradient-bg rounded-full flex items-center justify-center">
+                            <i class="fas fa-quote-right text-white"></i>
+                        </div>
+                        <div>
+                            <p class="font-heading font-semibold text-black">AbdurRahman Ibn Ghufran</p>
+                            <p class="font-body text-gray-600 text-sm">Director</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Islamic Quotes Section -->
+    <section id="quotes" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 section-fade">
+                <span class="inline-block px-4 py-2 bg-purple-100 text-cyberPurple rounded-full text-sm font-semibold mb-4">
+                    Inspiration
+                </span>
+                <h2 class="font-heading font-bold text-3xl md:text-5xl text-black mb-4">
+                    Words of <span class="gradient-text">Wisdom</span>
+                </h2>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8 section-fade">
+                <!-- Quran Quote -->
+                <div class="quote-card p-8 rounded-2xl">
+                    <div class="flex items-start gap-4">
+                        <div class="w-16 h-16 gradient-bg rounded-full flex items-center justify-center flex-shrink-0">
+                            <i class="fas fa-book-quran text-white text-2xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-heading font-bold text-xl text-black mb-4">Quran</h3>
+                            <p class="font-body text-lg text-gray-700 leading-relaxed mb-4 font-arabic text-right" dir="rtl">
+                                "وَقُل رَّبِّ زِدْنِي عِلْمًا"
+                            </p>
+                            <p class="font-body text-gray-600 mb-2 italic">
+                                "And say, 'My Lord, increase me in knowledge.'"
+                            </p>
+                            <p class="font-body text-sm text-cyberPurple">
+                                - Surah Ta-Ha, 20:114
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hadith Quote -->
+                <div class="quote-card p-8 rounded-2xl">
+                    <div class="flex items-start gap-4">
+                        <div class="w-16 h-16 gradient-bg rounded-full flex items-center justify-center flex-shrink-0">
+                            <i class="fas fa-mosque text-white text-2xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-heading font-bold text-xl text-black mb-4">Hadith</h3>
+                            <p class="font-body text-lg text-gray-700 leading-relaxed mb-4">
+                                "Seeking knowledge is an obligation upon every Muslim."
+                            </p>
+                            <p class="font-body text-sm text-cyberPurple">
+                                - Sunan Ibn Majah, 224 (Sahih)
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- All Courses Section -->
+    <section id="courses" class="py-20 bg-gradient-to-br from-purple-50 via-white to-blue-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 section-fade">
+                <span class="inline-block px-4 py-2 bg-purple-100 text-cyberPurple rounded-full text-sm font-semibold mb-4">
+                    Complete Course Catalog
+                </span>
+                <h2 class="font-heading font-bold text-3xl md:text-5xl text-black mb-4">
+                    All <span class="gradient-text">Our Courses</span>
+                </h2>
+                <p class="font-body text-lg text-gray-600 max-w-3xl mx-auto">
+                    Explore our comprehensive range of IT courses designed to equip you with in-demand skills.
+                </p>
+            </div>
+
+            <div id="coursesGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 section-fade">
+                <!-- Dynamic course cards will be loaded here -->
+                <div class="bg-white rounded-2xl shadow-lg p-6 card-hover">
+                    <div class="animate-pulse">
+                        <div class="h-48 bg-gray-200 rounded-xl mb-4"></div>
+                        <div class="h-6 bg-gray-200 rounded mb-3"></div>
+                        <div class="h-4 bg-gray-200 rounded mb-2"></div>
+                        <div class="h-4 bg-gray-200 rounded w-2/3"></div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl shadow-lg p-6 card-hover">
+                    <div class="animate-pulse">
+                        <div class="h-48 bg-gray-200 rounded-xl mb-4"></div>
+                        <div class="h-6 bg-gray-200 rounded mb-3"></div>
+                        <div class="h-4 bg-gray-200 rounded mb-2"></div>
+                        <div class="h-4 bg-gray-200 rounded w-2/3"></div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl shadow-lg p-6 card-hover">
+                    <div class="animate-pulse">
+                        <div class="h-48 bg-gray-200 rounded-xl mb-4"></div>
+                        <div class="h-6 bg-gray-200 rounded mb-3"></div>
+                        <div class="h-4 bg-gray-200 rounded mb-2"></div>
+                        <div class="h-4 bg-gray-200 rounded w-2/3"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Registration Section -->
+    <section id="register" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 section-fade">
+                <span class="inline-block px-4 py-2 bg-purple-100 text-cyberPurple rounded-full text-sm font-semibold mb-4">
+                    Join Us
+                </span>
+                <h2 class="font-heading font-bold text-3xl md:text-5xl text-black mb-4">
+                    <span class="gradient-text">Register Now</span>
+                </h2>
+                <p class="font-body text-lg text-gray-600 max-w-3xl mx-auto">
+                    Fill out the form below to enroll in your desired course and start your journey to success.
+                </p>
+            </div>
+
+            <div class="max-w-4xl mx-auto section-fade">
+                <form id="registrationForm" class="bg-white rounded-3xl shadow-2xl p-8 md:p-12">
+                    <!-- Personal Information -->
+                    <div class="mb-8">
+                        <h3 class="font-heading font-bold text-2xl text-black mb-6 flex items-center">
+                            <span class="w-10 h-10 gradient-bg rounded-full flex items-center justify-center mr-3">
+                                <i class="fas fa-user text-white"></i>
+                            </span>
+                            Personal Information
+                        </h3>
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block font-body font-medium text-gray-700 mb-2">Student Name *</label>
+                                <input type="text" name="studentName" required class="w-full px-4 py-3 border border-gray-300 rounded-xl input-focus outline-none transition" placeholder="Enter full name">
+                            </div>
+                            <div>
+                                <label class="block font-body font-medium text-gray-700 mb-2">Father's Name *</label>
+                                <input type="text" name="fatherName" required class="w-full px-4 py-3 border border-gray-300 rounded-xl input-focus outline-none transition" placeholder="Enter father's name">
+                            </div>
+                            <div>
+                                <label class="block font-body font-medium text-gray-700 mb-2">Mother's Name *</label>
+                                <input type="text" name="motherName" required class="w-full px-4 py-3 border border-gray-300 rounded-xl input-focus outline-none transition" placeholder="Enter mother's name">
+                            </div>
+                            <div>
+                                <label class="block font-body font-medium text-gray-700 mb-2">Mobile Number *</label>
+                                <input type="tel" name="mobile" required pattern="[0-9]{10}" class="w-full px-4 py-3 border border-gray-300 rounded-xl input-focus outline-none transition" placeholder="10-digit mobile number">
+                            </div>
+                            <div>
+                                <label class="block font-body font-medium text-gray-700 mb-2">Email ID *</label>
+                                <input type="email" name="email" required class="w-full px-4 py-3 border border-gray-300 rounded-xl input-focus outline-none transition" placeholder="Enter email address">
+                            </div>
+                            <div>
+                                <label class="block font-body font-medium text-gray-700 mb-2">Date of Birth *</label>
+                                <input type="date" name="dob" required class="w-full px-4 py-3 border border-gray-300 rounded-xl input-focus outline-none transition">
+                            </div>
+                            <div>
+                                <label class="block font-body font-medium text-gray-700 mb-2">Latest Qualification *</label>
+                                <input type="text" name="qualification" required class="w-full px-4 py-3 border border-gray-300 rounded-xl input-focus outline-none transition" placeholder="e.g., 12th, BCA, B.Tech">
+                            </div>
+                            <div>
+                                <label class="block font-body font-medium text-gray-700 mb-2">Select Course *</label>
+                                <select name="course" required id="courseSelect" class="w-full px-4 py-3 border border-gray-300 rounded-xl input-focus outline-none transition">
+                                    <option value="">Select a course</option>
+                                    <!-- Dynamic courses will be loaded here -->
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Address -->
+                    <div class="mb-8">
+                        <h3 class="font-heading font-bold text-2xl text-black mb-6 flex items-center">
+                            <span class="w-10 h-10 gradient-bg rounded-full flex items-center justify-center mr-3">
+                                <i class="fas fa-map-marker-alt text-white"></i>
+                            </span>
+                            Address
+                        </h3>
+                        <div>
+                            <label class="block font-body font-medium text-gray-700 mb-2">Full Address *</label>
+                            <textarea name="address" required rows="3" class="w-full px-4 py-3 border border-gray-300 rounded-xl input-focus outline-none transition" placeholder="Enter complete address"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Document Uploads -->
+                    <div class="mb-8">
+                        <h3 class="font-heading font-bold text-2xl text-black mb-6 flex items-center">
+                            <span class="w-10 h-10 gradient-bg rounded-full flex items-center justify-center mr-3">
+                                <i class="fas fa-file-upload text-white"></i>
+                            </span>
+                            Document Uploads
+                        </h3>
+                        <div class="grid md:grid-cols-3 gap-6">
+                            <div>
+                                <label class="block font-body font-medium text-gray-700 mb-2">Aadhaar Card *</label>
+                                <input type="file" name="aadhaar" required accept="image/*,.pdf" class="w-full px-4 py-3 border border-gray-300 rounded-xl input-focus outline-none transition bg-white">
+                            </div>
+                            <div>
+                                <label class="block font-body font-medium text-gray-700 mb-2">Marksheet *</label>
+                                <input type="file" name="marksheet" required accept="image/*,.pdf" class="w-full px-4 py-3 border border-gray-300 rounded-xl input-focus outline-none transition bg-white">
+                            </div>
+                            <div>
+                                <label class="block font-body font-medium text-gray-700 mb-2">Student Photo *</label>
+                                <input type="file" name="photo" required accept="image/*" class="w-full px-4 py-3 border border-gray-300 rounded-xl input-focus outline-none transition bg-white">
+                            </div>
+                        </div>
+                        <p class="font-body text-sm text-gray-500 mt-2">
+                            <i class="fas fa-info-circle mr-1"></i>
+                            Supported formats: JPG, PNG, PDF. Maximum file size: 5MB
+                        </p>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <div class="text-center">
+                        <button type="submit" class="btn-primary px-12 py-4 rounded-full text-white font-heading font-bold text-lg inline-flex items-center">
+                            <i class="fas fa-paper-plane mr-2"></i> Submit Registration
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Thank You Section -->
+    <section id="thank-you" class="py-20 bg-gradient-to-br from-purple-50 via-white to-blue-50 hidden">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center section-fade">
+            <div class="bg-white rounded-3xl shadow-2xl p-12">
+                <div class="w-24 h-24 mx-auto gradient-bg rounded-full flex items-center justify-center mb-8">
+                    <i class="fas fa-check-circle text-white text-5xl"></i>
+                </div>
+                <h2 class="font-heading font-bold text-3xl md:text-4xl text-black mb-4">
+                    Registration <span class="gradient-text">Successful!</span>
+                </h2>
+                <p class="font-body text-lg text-gray-600 mb-8">
+                    Thank you for registering with Techily Fly Institute. Your enrollment has been received.
+                </p>
+                
+                <div class="bg-gradient-to-br from-purple-50 to-blue-50 rounded-2xl p-8 mb-8">
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="text-left">
+                            <p class="font-body text-gray-600 mb-1">Student Name</p>
+                            <p class="font-heading font-bold text-xl text-black" id="thankYouName">-</p>
+                        </div>
+                        <div class="text-left">
+                            <p class="font-body text-gray-600 mb-1">Course</p>
+                            <p class="font-heading font-bold text-xl text-black" id="thankYouCourse">-</p>
+                        </div>
+                        <div class="text-left">
+                            <p class="font-body text-gray-600 mb-1">Student ID</p>
+                            <p class="font-heading font-bold text-2xl text-cyberPurple" id="thankYouStudentId">-</p>
+                        </div>
+                        <div class="text-left">
+                            <p class="font-body text-gray-600 mb-1">Course Fee</p>
+                            <p class="font-heading font-bold text-xl text-black" id="thankYouPrice">-</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-yellow-50 border-l-4 border-yellow-400 p-6 rounded-r-xl text-left mb-8">
+                    <div class="flex items-start">
+                        <i class="fas fa-exclamation-triangle text-yellow-500 text-xl mr-4 mt-1"></i>
+                        <div>
+                            <p class="font-heading font-semibold text-black mb-2">Important Instructions</p>
+                            <ul class="font-body text-gray-700 space-y-2">
+                                <li>• Your Student ID has been generated. Save it for future reference.</li>
+                                <li>• Pay the course fee within 7 days to confirm your enrollment.</li>
+                                <li>• Bring original documents for verification on the first day.</li>
+                                <li>• Contact us for any queries: +91 8825164657</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <a href="#home" class="btn-primary px-8 py-4 rounded-full text-white font-heading font-semibold text-lg inline-flex items-center">
+                    <i class="fas fa-home mr-2"></i> Back to Home
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certificate Verification -->
+    <section id="verify" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 section-fade">
+                <span class="inline-block px-4 py-2 bg-purple-100 text-cyberPurple rounded-full text-sm font-semibold mb-4">
+                    Verification
+                </span>
+                <h2 class="font-heading font-bold text-3xl md:text-5xl text-black mb-4">
+                    Verify <span class="gradient-text">Certificate</span>
+                </h2>
+                <p class="font-body text-lg text-gray-600 max-w-3xl mx-auto">
+                    Enter your Student ID and Mobile Number to verify your certificate.
+                </p>
+            </div>
+
+            <div class="max-w-2xl mx-auto section-fade">
+                <div class="bg-white rounded-3xl shadow-2xl p-8 md:p-12">
+                    <form id="verifyForm">
+                        <div class="mb-6">
+                            <label class="block font-body font-medium text-gray-700 mb-2">Student ID *</label>
+                            <input type="text" name="studentId" id="verifyStudentId" required class="w-full px-4 py-3 border border-gray-300 rounded-xl input-focus outline-none transition" placeholder="Enter your Student ID">
+                        </div>
+                        <div class="mb-6">
+                            <label class="block font-body font-medium text-gray-700 mb-2">Mobile Number *</label>
+                            <input type="tel" name="mobile" id="verifyMobile" required pattern="[0-9]{10}" class="w-full px-4 py-3 border border-gray-300 rounded-xl input-focus outline-none transition" placeholder="10-digit mobile number">
+                        </div>
+                        <button type="submit" class="w-full btn-primary py-4 rounded-xl text-white font-heading font-bold text-lg">
+                            <i class="fas fa-search mr-2"></i> Verify Certificate
+                        </button>
+                    </form>
+
+                    <!-- Verification Result -->
+                    <div id="verifyResult" class="hidden mt-8">
+                        <!-- Result will be displayed here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Student Verification -->
+    <section id="student-verify" class="py-20 bg-gradient-to-br from-purple-50 via-white to-blue-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 section-fade">
+                <span class="inline-block px-4 py-2 bg-purple-100 text-cyberPurple rounded-full text-sm font-semibold mb-4">
+                    Student Verification
+                </span>
+                <h2 class="font-heading font-bold text-3xl md:text-5xl text-black mb-4">
+                    Verify <span class="gradient-text">Student Details</span>
+                </h2>
+                <p class="font-body text-lg text-gray-600 max-w-3xl mx-auto">
+                    Check student enrollment status and details.
+                </p>
+            </div>
+
+            <div class="max-w-2xl mx-auto section-fade">
+                <div class="bg-white rounded-3xl shadow-2xl p-8 md:p-12">
+                    <form id="studentVerifyForm">
+                        <div class="mb-6">
+                            <label class="block font-body font-medium text-gray-700 mb-2">Student ID *</label>
+                            <input type="text" name="studentId" id="studentVerifyId" required class="w-full px-4 py-3 border border-gray-300 rounded-xl input-focus outline-none transition" placeholder="Enter Student ID">
+                        </div>
+                        <button type="submit" class="w-full btn-primary py-4 rounded-xl text-white font-heading font-bold text-lg">
+                            <i class="fas fa-search mr-2"></i> Verify Student
+                        </button>
+                    </form>
+
+                    <!-- Student Result -->
+                    <div id="studentResult" class="hidden mt-8">
+                        <!-- Result will be displayed here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ID Cards Section -->
+    <section id="id-cards" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 section-fade">
+                <span class="inline-block px-4 py-2 bg-purple-100 text-cyberPurple rounded-full text-sm font-semibold mb-4">
+                    Student ID Card
+                </span>
+                <h2 class="font-heading font-bold text-3xl md:text-5xl text-black mb-4">
+                    Download <span class="gradient-text">Student ID Card</span>
+                </h2>
+                <p class="font-body text-lg text-gray-600 max-w-3xl mx-auto">
+                    Enter your Student ID to generate and download your ID card.
+                </p>
+            </div>
+
+            <div class="max-w-4xl mx-auto section-fade">
+                <div class="bg-white rounded-3xl shadow-2xl p-8 md:p-12 mb-12 no-print">
+                    <form id="idCardForm">
+                        <div class="mb-6">
+                            <label class="block font-body font-medium text-gray-700 mb-2">Student ID *</label>
+                            <input type="text" name="studentId" id="idCardStudentId" required class="w-full px-4 py-3 border border-gray-300 rounded-xl input-focus outline-none transition" placeholder="Enter Student ID">
+                        </div>
+                        <button type="submit" class="w-full btn-primary py-4 rounded-xl text-white font-heading font-bold text-lg">
+                            <i class="fas fa-id-card mr-2"></i> Generate ID Card
+                        </button>
+                    </form>
+                </div>
+
+                <!-- ID Card Display -->
+                <div id="idCardDisplay" class="hidden">
+                    <div class="flex justify-end mb-6 no-print">
+                        <button onclick="window.print()" class="btn-primary px-6 py-3 rounded-full text-white font-heading font-semibold inline-flex items-center">
+                            <i class="fas fa-print mr-2"></i> Print ID Card
+                        </button>
+                    </div>
+                    
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <!-- Student ID Card -->
+                        <div class="id-card">
+                            <div class="id-card-inner">
+                                <div class="text-center mb-4">
+                                    <div class="flex items-center justify-center gap-3 mb-2">
+                                        <div class="w-10 h-10 gradient-bg rounded-lg flex items-center justify-center">
+                                            <i class="fas fa-rocket text-white"></i>
+                                        </div>
+                                        <div>
+                                            <h3 class="font-heading font-bold text-black">Techily Fly Institute</h3>
+                                            <p class="font-hindi text-sm text-cyberPurple">टेकिली फ्लाई इंस्टिट्यूट</p>
+                                        </div>
+                                    </div>
+                                    <div class="h-0.5 bg-gray-200"></div>
+                                </div>
+                                
+                                <div class="text-center mb-4">
+                                    <p class="font-body text-sm text-gray-600 uppercase tracking-wider">Student Identity Card</p>
+                                </div>
+
+                                <div class="grid grid-cols-3 gap-4 mb-4">
+                                    <div class="col-span-1">
+                                        <img id="idCardPhoto" src="https://via.placeholder.com/150" alt="Student Photo" class="w-full h-32 object-cover rounded-lg border-2 border-gray-200">
+                                    </div>
+                                    <div class="col-span-2">
+                                        <div class="space-y-2">
+                                            <div>
+                                                <p class="font-body text-xs text-gray-500">Name</p>
+                                                <p class="font-heading font-semibold text-black" id="idCardName">-</p>
+                                            </div>
+                                            <div>
+                                                <p class="font-body text-xs text-gray-500">Student ID</p>
+                                                <p class="font-heading font-bold text-cyberPurple text-lg" id="idCardId">-</p>
+                                            </div>
+                                            <div>
+                                                <p class="font-body text-xs text-gray-500">Course</p>
+                                                <p class="font-body font-medium text-black" id="idCardCourse">-</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="grid grid-cols-2 gap-4 text-sm mb-4">
+                                    <div>
+                                        <p class="font-body text-xs text-gray-500">Mobile</p>
+                                        <p class="font-body text-black" id="idCardMobile">-</p>
+                                    </div>
+                                    <div>
+                                        <p class="font-body text-xs text-gray-500">Valid Till</p>
+                                        <p class="font-body text-black" id="idCardValid">-</p>
+                                    </div>
+                                </div>
+
+                                <div class="border-t pt-4">
+                                    <div class="flex justify-between items-end">
+                                        <div>
+                                            <div class="w-24 h-0.5 bg-gray-300 mb-1"></div>
+                                            <p class="font-body text-xs text-gray-500">Director's Signature</p>
+                                        </div>
+                                        <div class="text-right">
+                                            <img id="idCardQr" src="" alt="QR Code" class="w-16 h-16">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Teacher ID Card Template -->
+                        <div class="id-card opacity-50">
+                            <div class="id-card-inner">
+                                <div class="text-center mb-4">
+                                    <div class="flex items-center justify-center gap-3 mb-2">
+                                        <div class="w-10 h-10 gradient-bg rounded-lg flex items-center justify-center">
+                                            <i class="fas fa-rocket text-white"></i>
+                                        </div>
+                                        <div>
+                                            <h3 class="font-heading font-bold text-black">Techily Fly Institute</h3>
+                                            <p class="font-hindi text-sm text-cyberPurple">टेकिली फ्लाई इंस्टिट्यूट</p>
+                                        </div>
+                                    </div>
+                                    <div class="h-0.5 bg-gray-200"></div>
+                                </div>
+                                
+                                <div class="text-center mb-4">
+                                    <p class="font-body text-sm text-gray-600 uppercase tracking-wider">Teacher Identity Card</p>
+                                </div>
+
+                                <div class="text-center text-gray-400 py-8">
+                                    <i class="fas fa-user-tie text-4xl mb-2"></i>
+                                    <p class="font-body">Teacher ID Card</p>
+                                    <p class="font-body text-sm">(Contact Admin for Details)</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Teacher ID Cards Section -->
+<section id="teacher-id-cards" class="py-20 bg-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-16 section-fade">
+      <span class="inline-block px-4 py-2 bg-purple-100 text-cyberPurple rounded-full text-sm font-semibold mb-4">
+        Teacher ID Card
+      </span>
+      <h2 class="font-heading font-bold text-3xl md:text-5xl text-black mb-4">
+        Download <span class="gradient-text">Teacher ID Card</span>
+      </h2>
+      <p class="font-body text-lg text-gray-600 max-w-3xl mx-auto">
+        Enter your Teacher ID to generate and download your ID card.
+      </p>
+    </div>
+    <div class="max-w-4xl mx-auto section-fade">
+      <div class="bg-white rounded-3xl shadow-2xl p-8 md:p-12 mb-12 no-print">
+        <form id="teacherIdCardForm">
+          <div class="mb-6">
+            <label class="block font-body font-medium text-gray-700 mb-2">Teacher ID *</label>
+            <input
+              type="text"
+              name="teacherId"
+              id="teacherIdCardId"
+              required
+              class="w-full px-4 py-3 border border-gray-300 rounded-xl input-focus outline-none transition"
+              placeholder="Enter Teacher ID"
+            />
+          </div>
+          <button type="submit" class="w-full btn-primary py-4 rounded-xl text-white font-heading font-bold text-lg">
+            <i class="fas fa-id-card mr-2"></i> Generate Teacher ID Card
+          </button>
+        </form>
+      </div>
+
+      <!-- Teacher ID Card Display -->
+      <div id="teacherIdCardDisplay" class="hidden">
+        <div class="flex justify-end mb-6 no-print">
+          <button onclick="window.print()" class="btn-primary px-6 py-3 rounded-full text-white font-heading font-semibold inline-flex items-center">
+            <i class="fas fa-print mr-2"></i> Print ID Card
+          </button>
+        </div>
+        <div class="grid md:grid-cols-2 gap-8">
+          <!-- Teacher ID Card -->
+          <div class="id-card">
+            <div class="id-card-inner">
+              <div class="text-center mb-4">
+                <div class="flex items-center justify-center gap-3 mb-2">
+                  <div class="w-10 h-10 gradient-bg rounded-lg flex items-center justify-center">
+                    <i class="fas fa-rocket text-white"></i>
+                  </div>
+                  <div>
+                    <h3 class="font-heading font-bold text-black">Techily Fly Institute</h3>
+                    <p class="font-hindi text-sm text-cyberPurple">टेकिली फ्लाई इंस्टिट्यूट</p>
+                  </div>
+                </div>
+                <div class="h-0.5 bg-gray-200"></div>
+              </div>
+              <div class="text-center mb-4">
+                <p class="font-body text-sm text-gray-600 uppercase tracking-wider">Teacher Identity Card</p>
+              </div>
+              <div class="grid grid-cols-3 gap-4 mb-4">
+                <div class="col-span-1">
+                  <img id="teacherIdCardPhoto" src="https://via.placeholder.com/150" alt="Teacher Photo" class="w-full h-32 object-cover rounded-lg border-2 border-gray-200" />
+                </div>
+                <div class="col-span-2">
+                  <div class="space-y-2">
+                    <div>
+                      <p class="font-body text-xs text-gray-500">Name</p>
+                      <p class="font-heading font-semibold text-black" id="teacherIdCardName">-</p>
+                    </div>
+                    <div>
+                      <p class="font-body text-xs text-gray-500">Teacher ID</p>
+                      <p class="font-heading font-bold text-cyberPurple text-lg" id="teacherIdCardId">-</p>
+                    </div>
+                    <div>
+                      <p class="font-body text-xs text-gray-500">Subjects</p>
+                      <p class="font-body font-medium text-black" id="teacherIdCardSubjects">-</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="grid grid-cols-2 gap-4 text-sm mb-4">
+                <div>
+                  <p class="font-body text-xs text-gray-500">Mobile</p>
+                  <p class="font-body text-black" id="teacherIdCardMobile">-</p>
+                </div>
+                <div>
+                  <p class="font-body text-xs text-gray-500">Valid Till</p>
+                  <p class="font-body text-black" id="teacherIdCardValid">-</p>
+                </div>
+              </div>
+              <div class="border-t pt-4">
+                <div class="flex justify-between items-end">
+                  <div>
+                    <div class="w-24 h-0.5 bg-gray-300 mb-1"></div>
+                    <p class="font-body text-xs text-gray-500">Director's Signature</p>
+                  </div>
+                  <div class="text-right">
+                    <img id="teacherIdCardQr" src="" alt="QR Code" class="w-16 h-16" />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-gradient-to-br from-purple-50 via-white to-blue-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 section-fade">
+                <span class="inline-block px-4 py-2 bg-purple-100 text-cyberPurple rounded-full text-sm font-semibold mb-4">
+                    Get in Touch
+                </span>
+                <h2 class="font-heading font-bold text-3xl md:text-5xl text-black mb-4">
+                    <span class="gradient-text">Contact Us</span>
+                </h2>
+                <p class="font-body text-lg text-gray-600 max-w-3xl mx-auto">
+                    Have questions? We're here to help you start your journey.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8 section-fade">
+                <div class="bg-white rounded-2xl shadow-lg p-8 text-center card-hover">
+                    <div class="w-20 h-20 mx-auto gradient-bg rounded-full flex items-center justify-center mb-6">
+                        <i class="fas fa-map-marker-alt text-white text-3xl"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-xl text-black mb-4">Address</h3>
+                    <p class="font-body text-gray-600">
+                        22 Mile Chowk, Bhandar<br>
+                        Dhaka, East Champaran<br>
+                        Bihar - 845427
+                    </p>
+                </div>
+
+                <div class="bg-white rounded-2xl shadow-lg p-8 text-center card-hover">
+                    <div class="w-20 h-20 mx-auto gradient-bg rounded-full flex items-center justify-center mb-6">
+                        <i class="fas fa-phone text-white text-3xl"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-xl text-black mb-4">Contact</h3>
+                    <p class="font-body text-gray-600 mb-2">
+                        <i class="fas fa-phone-alt mr-2 text-cyberPurple"></i>
+                        +91 8825164657
+                    </p>
+                    <p class="font-body text-gray-600">
+                        <i class="fas fa-envelope mr-2 text-cyberPurple"></i>
+                        techilyfly@gmail.com
+                    </p>
+                </div>
+
+                <div class="bg-white rounded-2xl shadow-lg p-8 text-center card-hover">
+                    <div class="w-20 h-20 mx-auto gradient-bg rounded-full flex items-center justify-center mb-6">
+                        <i class="fas fa-clock text-white text-3xl"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-xl text-black mb-4">Working Hours</h3>
+                    <p class="font-body text-gray-600 mb-2">
+                        Monday - Saturday
+                    </p>
+                    <p class="font-body text-gray-600">
+                        9:00 AM - 6:00 PM
+                    </p>
+                </div>
+            </div>
+
+            <!-- Map -->
+            <div class="mt-12 section-fade">
+                <div class="bg-white rounded-3xl shadow-lg overflow-hidden">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3558.1234567890123!2d84.56789012345678!3d26.789012345678901!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjbCsDQ3JzIwLjQiTiA4NMKwMzQnMDQuNCJF!5e0!3m2!1sen!2sin!4v1234567890123" 
+                        width="100%" 
+                        height="400" 
+                        style="border:0;" 
+                        allowfullscreen="" 
+                        loading="lazy">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black text-white py-16 no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-12 mb-12">
+                <div>
+                    <div class="flex items-center space-x-3 mb-6">
+                        <div class="w-12 h-12 gradient-bg rounded-xl flex items-center justify-center">
+                            <i class="fas fa-rocket text-white text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-heading font-bold text-lg">Techily Fly Institute</h3>
+                            <p class="font-hindi text-sm text-gray-400">टेकिली फ्लाई इंस्टिट्यूट</p>
+                        </div>
+                    </div>
+                    <p class="font-body text-gray-400 leading-relaxed">
+                        Empowering students with quality IT education and practical skills for a successful career in technology.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="font-heading font-bold text-lg mb-6">Quick Links</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#home" class="font-body text-gray-400 hover:text-cyberPurple transition">Home</a></li>
+                        <li><a href="#courses" class="font-body text-gray-400 hover:text-cyberPurple transition">Courses</a></li>
+                        <li><a href="#register" class="font-body text-gray-400 hover:text-cyberPurple transition">Register</a></li>
+                        <li><a href="#verify" class="font-body text-gray-400 hover:text-cyberPurple transition">Verify Certificate</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-heading font-bold text-lg mb-6">Courses</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#courses" class="font-body text-gray-400 hover:text-cyberPurple transition">Web Development</a></li>
+                        <li><a href="#courses" class="font-body text-gray-400 hover:text-cyberPurple transition">Mobile App Development</a></li>
+                        <li><a href="#courses" class="font-body text-gray-400 hover:text-cyberPurple transition">Digital Marketing</a></li>
+                        <li><a href="#courses" class="font-body text-gray-400 hover:text-cyberPurple transition">Graphic Design</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-heading font-bold text-lg mb-6">Connect With Us</h4>
+                    <div class="flex space-x-4 mb-6">
+                        <a href="https://wa.me/918825164657" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-cyberPurple transition">
+                            <i class="fab fa-whatsapp text-white"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-cyberPurple transition">
+                            <i class="fab fa-facebook text-white"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-cyberPurple transition">
+                            <i class="fab fa-instagram text-white"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-cyberPurple transition">
+                            <i class="fab fa-youtube text-white"></i>
+                        </a>
+                    </div>
+                    <p class="font-body text-gray-400">
+                        <i class="fas fa-envelope mr-2 text-cyberPurple"></i>
+                        techilyfly@gmail.com
+                    </p>
+                    <p class="font-body text-gray-400 mt-2">
+                        <i class="fas fa-phone mr-2 text-cyberPurple"></i>
+                        +91 8825164657
+                    </p>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-800 pt-8 text-center">
+                <p class="font-body text-gray-400">
+                    © 2024 Techily Fly Institute. All rights reserved. | 
+                    <span class="font-hindi">टेकिली फ्लाई इंस्टिट्यूट</span>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Course Detail Modal -->
+    <div id="courseModal" class="modal">
+        <div class="modal-content">
+            <div class="flex justify-between items-center mb-6">
+                <h2 id="modalTitle" class="font-heading font-bold text-2xl text-black"></h2>
+                <button onclick="closeCourseModal()" class="text-gray-500 hover:text-black">
+                    <i class="fas fa-times text-2xl"></i>
+                </button>
+            </div>
+            <div id="modalContent">
+                <!-- Dynamic content will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Back to Top Button -->
+<button id="backToTopBtn" class="fixed left-6 bottom-6 w-12 h-12 bg-cyberPurple text-white rounded-full shadow-lg flex items-center justify-center opacity-0 invisible transition-all duration-300 hover:bg-electricBlue hover:scale-110 z-40">
+  <i class="fas fa-arrow-up"></i>
+</button>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
+
+
+// ========================================
+// TECHILY FLY INSTITUTE - MAIN JAVASCRIPT
+// ========================================
+
+// Configuration
+// const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbys9RNUh8hsjfDGyLjcPYi0h0eUhA7W6t-VXmiBWaZbAEP8GzZauheU7939RbU6APPD/exec'; // Replace with your deployed Apps Script URL
+// At top of script.js
+const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbx1JF7WJdZ723I19hs4yUW-45zqxJTeZeVRqgvv9aR0CkUNhUBNFefFE6ht8VwKAibE/exec'; // ← MUST BE REAL
+
+// In apiCall, add more robust error
+async function apiCall(action, data = {}) {
+  showLoading();
+  try {
+    const response = await fetch(SCRIPT_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action, data })
+    });
+
+    if (!response.ok) {
+      throw new Error(`Server error: ${response.status}`);
+    }
+
+    const text = await response.text();
+    // Safely parse JSON
+    let result;
+    try {
+      result = JSON.parse(text);
+    } catch (e) {
+      throw new Error('Invalid response from server. Check deployment.');
+    }
+
+    hideLoading();
+    return result;
+  } catch (error) {
+    hideLoading();
+    console.error('API Error:', error);
+    alert('⚠️ Server error: ' + error.message + '\n\nCheck console for details.');
+    return { success: false, error: error.message };
+  }
+}
+// ========================================
+// NAVIGATION
+// ========================================
+
+function toggleMobileMenu() {
+    const menu = document.getElementById('mobileMenu');
+    menu.classList.toggle('hidden');
+}
+
+function closeMobileMenu() {
+    const menu = document.getElementById('mobileMenu');
+    menu.classList.add('hidden');
+}
+
+// Smooth scroll for navigation links
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+            target.scrollIntoView({
+                behavior: 'smooth',
+                block: 'start'
+            });
+        }
+    });
+});
+
+// ========================================
+// LOADING ANIMATION
+// ========================================
+
+function showLoading() {
+    document.getElementById('loading').style.display = 'block';
+}
+
+function hideLoading() {
+    document.getElementById('loading').style.display = 'none';
+}
+
+// ========================================
+// SCROLL ANIMATIONS
+// ========================================
+
+function handleScrollAnimations() {
+    const elements = document.querySelectorAll('.section-fade');
+    elements.forEach(element => {
+        const elementTop = element.getBoundingClientRect().top;
+        const windowHeight = window.innerHeight;
+        
+        if (elementTop < windowHeight * 0.85) {
+            element.classList.add('visible');
+        }
+    });
+}
+
+window.addEventListener('scroll', handleScrollAnimations);
+window.addEventListener('load', handleScrollAnimations);
+
+// ========================================
+// API CALLS
+// ========================================
+
+// async function apiCall(action, data = {}) {
+//     showLoading();
+    
+//     try {
+//         const response = await fetch(SCRIPT_URL, {
+//             method: 'POST',
+//             mode: 'no-cors', // Required for Google Apps Script
+//             headers: {
+//                 'Content-Type': 'application/json',
+//             },
+//             body: JSON.stringify({
+//                 action: action,
+//                 data: data
+//             })
+//         });
+        
+//         hideLoading();
+//         return { success: true };
+        
+//     } catch (error) {
+//         hideLoading();
+//         console.error('API Error:', error);
+//         return { success: false, error: error.message };
+//     }
+// }
+
+async function apiCall(action, data = {}) {
+  showLoading();
+  try {
+    const response = await fetch(SCRIPT_URL, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({ action, data })
+    });
+
+    if (!response.ok) {
+      throw new Error(`HTTP ${response.status}`);
+    }
+
+    const result = await response.json();
+    hideLoading();
+    return result;
+  } catch (error) {
+    hideLoading();
+    console.error('API Call Failed:', error);
+    return { success: false, error: error.message || 'Network or server error' };
+  }
+}
+
+// ========================================
+// COURSE MANAGEMENT
+// ========================================
+
+let coursesData = [];
+
+// async function loadCourses() {
+//     showLoading();
+    
+//     try {
+//         // For demo purposes, using sample data. 
+//         // In production, this will fetch from Google Sheets
+//         coursesData = [
+//             {
+//                 id: 1,
+//                 name: 'BCC',
+//                 fullName: 'Basic Computer Course',
+//                 description: 'Learn fundamental computer operations, MS Office, internet usage, and basic troubleshooting. Perfect for beginners starting their IT journey.',
+//                 duration: '3',
+//                 durationUnit: 'Months',
+//                 price: 1000,
+//                 priceUnit: 'Per Month',
+//                 image: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=400',
+//                 lessons: ['Computer Basics', 'MS Word', 'MS Excel', 'MS PowerPoint', 'Internet & Email', 'Windows Operations'],
+//                 projects: ['Create Resume', 'Budget Spreadsheet', 'Presentation', 'Internet Research'],
+//                 quizzes: 5,
+//                 featured: true
+//             },
+//             {
+//                 id: 2,
+//                 name: 'DCA',
+//                 fullName: 'Diploma in Computer Applications',
+//                 description: 'Comprehensive course covering computer fundamentals, programming basics, database management, and web technologies.',
+//                 duration: '6',
+//                 durationUnit: 'Months',
+//                 price: 1500,
+//                 priceUnit: 'Per Month',
+//                 image: 'https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=400',
+//                 lessons: ['Computer Fundamentals', 'C Programming', 'HTML/CSS', 'MS Office Advanced', 'Database Management', 'Internet Applications'],
+//                 projects: ['Simple Website', 'Database Project', 'Office Automation', 'Programming Assignments'],
+//                 quizzes: 8,
+//                 featured: true
+//             },
+//             {
+//                 id: 3,
+//                 name: 'ADCA',
+//                 fullName: 'Advanced Diploma in Computer Applications',
+//                 description: 'Advanced level course covering software development, networking, security, and emerging technologies.',
+//                 duration: '12',
+//                 durationUnit: 'Months',
+//                 price: 2000,
+//                 priceUnit: 'Per Month',
+//                 image: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=400',
+//                 lessons: ['Advanced Programming', 'Web Development', 'Database Systems', 'Networking Basics', 'Software Engineering', 'Project Management'],
+//                 projects: ['Full-stack Website', 'Database System', 'Network Setup', 'Software Project'],
+//                 quizzes: 12,
+//                 featured: true
+//             },
+//             {
+//                 id: 4,
+//                 name: 'Accounting',
+//                 fullName: 'Computer Accounting',
+//                 description: 'Master accounting principles with Tally, GST, and financial management software.',
+//                 duration: '3',
+//                 durationUnit: 'Months',
+//                 price: 1200,
+//                 priceUnit: 'Per Month',
+//                 image: 'https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?w=400',
+//                 lessons: ['Accounting Basics', 'Tally Prime', 'GST Taxation', 'Payroll Management', 'Financial Reports', 'Inventory Management'],
+//                 projects: ['Company Accounts', 'GST Returns', 'Payroll System', 'Financial Statements'],
+//                 quizzes: 6,
+//                 featured: false
+//             },
+//             {
+//                 id: 5,
+//                 name: 'Networking',
+//                 fullName: 'Computer Networking',
+//                 description: 'Learn network fundamentals, protocols, security, and administration.',
+//                 duration: '6',
+//                 durationUnit: 'Months',
+//                 price: 2000,
+//                 priceUnit: 'Per Month',
+//                 image: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=400',
+//                 lessons: ['Network Fundamentals', 'TCP/IP', 'Routing & Switching', 'Network Security', 'Wireless Networks', 'Network Troubleshooting'],
+//                 projects: ['Network Design', 'LAN Setup', 'Security Implementation', 'Network Audit'],
+//                 quizzes: 10,
+//                 featured: false
+//             },
+//             {
+//                 id: 6,
+//                 name: 'Graphic Designing',
+//                 fullName: 'Professional Graphic Design',
+//                 description: 'Master visual design using Photoshop, Illustrator, and CorelDRAW.',
+//                 duration: '4',
+//                 durationUnit: 'Months',
+//                 price: 1800,
+//                 priceUnit: 'Per Month',
+//                 image: 'https://images.unsplash.com/photo-1626785774573-4b799315345d?w=400',
+//                 lessons: ['Design Principles', 'Adobe Photoshop', 'Adobe Illustrator', 'CorelDRAW', 'Color Theory', 'Typography'],
+//                 projects: ['Logo Design', 'Brochure', 'Social Media Graphics', 'Brand Identity'],
+//                 quizzes: 8,
+//                 featured: false
+//             },
+//             {
+//                 id: 7,
+//                 name: 'Video Editing',
+//                 fullName: 'Professional Video Editing',
+//                 description: 'Learn video editing, motion graphics, and post-production techniques.',
+//                 duration: '4',
+//                 durationUnit: 'Months',
+//                 price: 1800,
+//                 priceUnit: 'Per Month',
+//                 image: 'https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?w=400',
+//                 lessons: ['Video Fundamentals', 'Adobe Premiere Pro', 'DaVinci Resolve', 'Motion Graphics', 'Audio Editing', 'Color Grading'],
+//                 projects: ['YouTube Video', 'Short Film', 'Advertisement', 'Documentary'],
+//                 quizzes: 6,
+//                 featured: false
+//             },
+//             {
+//                 id: 8,
+//                 name: 'Digital Marketing',
+//                 fullName: 'Digital Marketing Mastery',
+//                 description: 'Complete digital marketing course including SEO, SEM, Social Media, and Analytics.',
+//                 duration: '6',
+//                 durationUnit: 'Months',
+//                 price: 2500,
+//                 priceUnit: 'Per Month',
+//                 image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=400',
+//                 lessons: ['Marketing Fundamentals', 'SEO', 'Google Ads', 'Social Media Marketing', 'Email Marketing', 'Google Analytics'],
+//                 projects: ['SEO Campaign', 'Ad Campaign', 'Social Media Strategy', 'Marketing Plan'],
+//                 quizzes: 10,
+//                 featured: true
+//             },
+//             {
+//                 id: 9,
+//                 name: 'Website Design & Development',
+//                 fullName: 'Full Stack Web Development',
+//                 description: 'Build modern websites using HTML, CSS, JavaScript, React, and Node.js.',
+//                 duration: '8',
+//                 durationUnit: 'Months',
+//                 price: 3000,
+//                 priceUnit: 'Per Month',
+//                 image: 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=400',
+//                 lessons: ['HTML5 & CSS3', 'JavaScript ES6+', 'React.js', 'Node.js & Express', 'MongoDB', 'Deployment'],
+//                 projects: ['Portfolio Website', 'E-commerce Site', 'Web Application', 'API Development'],
+//                 quizzes: 15,
+//                 featured: true
+//             },
+//             {
+//                 id: 10,
+//                 name: 'Mobile App Design & Development',
+//                 fullName: 'Mobile App Development',
+//                 description: 'Build native and cross-platform mobile applications.',
+//                 duration: '8',
+//                 durationUnit: 'Months',
+//                 price: 3000,
+//                 priceUnit: 'Per Month',
+//                 image: 'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=400',
+//                 lessons: ['Mobile UI/UX', 'Flutter/Dart', 'React Native', 'Firebase', 'App Deployment', 'Monetization'],
+//                 projects: ['E-commerce App', 'Social App', 'Utility App', 'Game App'],
+//                 quizzes: 12,
+//                 featured: false
+//             },
+//             {
+//                 id: 11,
+//                 name: 'AI & Automation',
+//                 fullName: 'Artificial Intelligence & Automation',
+//                 description: 'Learn AI fundamentals, machine learning, and automation tools.',
+//                 duration: '6',
+//                 durationUnit: 'Months',
+//                 price: 3500,
+//                 priceUnit: 'Per Month',
+//                 image: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?w=400',
+//                 lessons: ['AI Fundamentals', 'Python for AI', 'Machine Learning Basics', 'Automation Tools', 'ChatGPT & LLMs', 'AI Ethics'],
+//                 projects: ['AI Chatbot', 'Automation Workflow', 'ML Model', 'AI-powered Tool'],
+//                 quizzes: 10,
+//                 featured: true
+//             }
+//         ];
+        
+//         hideLoading();
+//         renderCourses();
+//         populateCourseSelect();
+        
+//     } catch (error) {
+//         hideLoading();
+//         console.error('Error loading courses:', error);
+//     }
+// }
+
+async function loadCourses() {
+  showLoading();
+  try {
+    const result = await apiCall('getCourses');
+    if (result.success && Array.isArray(result.data)) {
+      coursesData = result.data.map(course => ({
+        id: course.id || Date.now() + Math.random(),
+        name: course.name || '',
+        fullName: course.fullName || course.name,
+        description: course.description || '',
+        duration: String(course.duration || '3'),
+        durationUnit: course.durationUnit || 'Months',
+        price: Number(course.price) || 1000,
+        priceUnit: course.priceUnit || 'Per Month',
+        image: course.image || 'https://via.placeholder.com/400',
+        lessons: (course.lessons || '').split(',').filter(x => x.trim()),
+        projects: (course.projects || '').split(',').filter(x => x.trim()),
+        quizzes: Number(course.quizzes) || 0,
+        featured: String(course.featured).toLowerCase() === 'true'
+      }));
+      hideLoading();
+      renderCourses();
+      populateCourseSelect();
+    } else {
+      throw new Error(result.error || 'Invalid course data format');
+    }
+  } catch (error) {
+    hideLoading();
+    console.error('Failed to load courses:', error);
+    alert('⚠️ Could not load courses from server. Using demo data.');
+    // Optional: fallback to demo data here if needed
+  }
+}
+
+function renderCourses() {
+    const previewGrid = document.getElementById('coursePreviewGrid');
+    const coursesGrid = document.getElementById('coursesGrid');
+    
+    if (!previewGrid || !coursesGrid) return;
+    
+    // Render preview (first 3 featured courses)
+    const featuredCourses = coursesData.filter(course => course.featured).slice(0, 3);
+    previewGrid.innerHTML = featuredCourses.map(course => createCourseCard(course, true)).join('');
+    
+    // Render all courses
+    coursesGrid.innerHTML = coursesData.map(course => createCourseCard(course)).join('');
+}
+
+function createCourseCard(course, isPreview = false) {
+    const buttonText = isPreview ? 'View Details' : 'Enroll Now';
+    const buttonAction = isPreview ? `openCourseModal(${course.id})` : `scrollToRegister('${course.name}')`;
+    
+    return `
+        <div class="bg-white rounded-2xl shadow-lg overflow-hidden card-hover">
+            <div class="relative">
+                <img src="${course.image}" alt="${course.fullName}" class="w-full h-48 object-cover">
+                <div class="absolute top-4 right-4">
+                    <span class="px-3 py-1 bg-white/90 backdrop-blur-sm rounded-full text-sm font-medium text-cyberPurple">
+                        ${course.duration} ${course.durationUnit}
+                    </span>
+                </div>
+            </div>
+            <div class="p-6">
+                <span class="inline-block px-3 py-1 bg-purple-100 text-cyberPurple rounded-full text-xs font-semibold mb-3">
+                    ${course.name}
+                </span>
+                <h3 class="font-heading font-bold text-xl text-black mb-2">${course.fullName}</h3>
+                <p class="font-body text-gray-600 text-sm mb-4 line-clamp-2">${course.description}</p>
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="font-heading font-bold text-2xl text-cyberPurple">₹${course.price}</p>
+                        <p class="font-body text-xs text-gray-500">${course.priceUnit}</p>
+                    </div>
+                    <div class="flex gap-2">
+                        <button onclick="${buttonAction}" class="px-4 py-2 btn-primary rounded-lg text-white font-heading font-semibold text-sm">
+                            ${buttonText}
+                        </button>
+                        ${!isPreview ? `
+                            <button onclick="openCourseModal(${course.id})" class="px-4 py-2 border border-cyberPurple rounded-lg text-cyberPurple font-heading font-semibold text-sm hover:bg-cyberPurple hover:text-white transition">
+                                Details
+                            </button>
+                        ` : ''}
+                    </div>
+                </div>
+            </div>
+        </div>
+    `;
+}
+
+function populateCourseSelect() {
+    const select = document.getElementById('courseSelect');
+    if (!select) return;
+    
+    select.innerHTML = '<option value="">Select a course</option>' + 
+        coursesData.map(course => `<option value="${course.name}">${course.fullName}</option>`).join('');
+}
+
+function openCourseModal(courseId) {
+    const course = coursesData.find(c => c.id === courseId);
+    if (!course) return;
+    
+    const modal = document.getElementById('courseModal');
+    const title = document.getElementById('modalTitle');
+    const content = document.getElementById('modalContent');
+    
+    title.textContent = course.fullName;
+    content.innerHTML = `
+        <div class="grid md:grid-cols-2 gap-6">
+            <div>
+                <img src="${course.image}" alt="${course.fullName}" class="w-full h-64 object-cover rounded-xl mb-4">
+                <div class="flex gap-4 mb-4">
+                    <div class="flex-1 bg-purple-50 rounded-xl p-4 text-center">
+                        <i class="fas fa-clock text-cyberPurple text-2xl mb-2"></i>
+                        <p class="font-heading font-bold text-black">${course.duration} ${course.durationUnit}</p>
+                        <p class="font-body text-xs text-gray-500">Duration</p>
+                    </div>
+                    <div class="flex-1 bg-blue-50 rounded-xl p-4 text-center">
+                        <i class="fas fa-rupee-sign text-cyberPurple text-2xl mb-2"></i>
+                        <p class="font-heading font-bold text-black">₹${course.price}</p>
+                        <p class="font-body text-xs text-gray-500">${course.priceUnit}</p>
+                    </div>
+                </div>
+            </div>
+            <div>
+                <h3 class="font-heading font-bold text-lg text-black mb-3">About Course</h3>
+                <p class="font-body text-gray-600 mb-4">${course.description}</p>
+                
+                <h3 class="font-heading font-bold text-lg text-black mb-3">What You'll Learn</h3>
+                <ul class="space-y-2 mb-4">
+                    ${course.lessons.map(lesson => `
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-cyberPurple mt-1 mr-2"></i>
+                            <span class="font-body text-gray-600">${lesson}</span>
+                        </li>
+                    `).join('')}
+                </ul>
+                
+                <h3 class="font-heading font-bold text-lg text-black mb-3">Projects</h3>
+                <ul class="space-y-2 mb-4">
+                    ${course.projects.map(project => `
+                        <li class="flex items-start">
+                            <i class="fas fa-project-diagram text-cyberPurple mt-1 mr-2"></i>
+                            <span class="font-body text-gray-600">${project}</span>
+                        </li>
+                    `).join('')}
+                </ul>
+                
+                <div class="flex items-center gap-4 mb-4">
+                    <div class="flex items-center">
+                        <i class="fas fa-book text-cyberPurple mr-2"></i>
+                        <span class="font-body text-gray-600">${course.lessons.length} Lessons</span>
+                    </div>
+                    <div class="flex items-center">
+                        <i class="fas fa-question-circle text-cyberPurple mr-2"></i>
+                        <span class="font-body text-gray-600">${course.quizzes} Quizzes</span>
+                    </div>
+                </div>
+                
+                <button onclick="scrollToRegister('${course.name}'); closeCourseModal();" class="w-full btn-primary py-3 rounded-xl text-white font-heading font-bold">
+                    <i class="fas fa-user-plus mr-2"></i> Enroll Now
+                </button>
+            </div>
+        </div>
+    `;
+    
+    modal.style.display = 'block';
+}
+
+function closeCourseModal() {
+    document.getElementById('courseModal').style.display = 'none';
+}
+
+function scrollToRegister(courseName) {
+    const registerSection = document.getElementById('register');
+    const courseSelect = document.getElementById('courseSelect');
+    
+    if (courseSelect && courseName) {
+        courseSelect.value = courseName;
+    }
+    
+    if (registerSection) {
+        registerSection.scrollIntoView({ behavior: 'smooth' });
+    }
+}
+
+// ========================================
+// REGISTRATION
+// ========================================
+
+// document.getElementById('registrationForm').addEventListener('submit', async function(e) {
+//     e.preventDefault();
+    
+//     showLoading();
+    
+//     const formData = new FormData(this);
+//     const data = Object.fromEntries(formData.entries());
+    
+//     // Generate Student ID
+//     const studentId = generateStudentId(data.course);
+    
+//     // In production, this would call the API
+//     // For demo, we'll simulate successful registration
+//     try {
+//         // Simulate API call delay
+//         await new Promise(resolve => setTimeout(resolve, 2000));
+        
+//         // Find course price
+//         const course = coursesData.find(c => c.name === data.course);
+//         const price = course ? `₹${course.price} / ${course.priceUnit}` : '₹1000 / Month';
+        
+//         // Show thank you section
+//         document.getElementById('thankYouName').textContent = data.studentName;
+//         document.getElementById('thankYouCourse').textContent = data.course;
+//         document.getElementById('thankYouStudentId').textContent = studentId;
+//         document.getElementById('thankYouPrice').textContent = price;
+        
+//         // Hide register section and show thank you
+//         document.getElementById('register').classList.add('hidden');
+//         document.getElementById('thank-you').classList.remove('hidden');
+        
+//         // Scroll to thank you section
+//         document.getElementById('thank-you').scrollIntoView({ behavior: 'smooth' });
+        
+//         // Reset form
+//         this.reset();
+        
+//         hideLoading();
+        
+//     } catch (error) {
+//         hideLoading();
+//         alert('Registration failed. Please try again.');
+//         console.error('Registration error:', error);
+//     }
+// });
+document.getElementById('registrationForm').addEventListener('submit', async function(e) {
+  e.preventDefault();
+
+  const form = this;
+  const data = {};
+  // Collect text fields
+  ['studentName', 'fatherName', 'motherName', 'mobile', 'email', 'dob', 'qualification', 'course', 'address']
+    .forEach(name => data[name] = form[name].value);
+
+  // Validate files
+  const files = {
+    aadhaar: form.aadhaar.files[0],
+    marksheet: form.marksheet.files[0],
+    photo: form.photo.files[0]
+  };
+
+  if (!files.aadhaar || !files.marksheet || !files.photo) {
+    alert('Please upload all required documents.');
+    return;
+  }
+
+  // Helper: convert file to base64
+  const toBase64 = file => new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.readAsDataURL(file);
+    reader.onload = () => resolve(reader.result.split(',')[1]); // remove data: prefix
+    reader.onerror = reject;
+  });
+
+  showLoading();
+
+  try {
+    // Encode files
+    const [aadhaarB64, marksheetB64, photoB64] = await Promise.all([
+      toBase64(files.aadhaar),
+      toBase64(files.marksheet),
+      toBase64(files.photo)
+    ]);
+
+    // Send to backend
+    const result = await apiCall('registerStudent', {
+      ...data,
+      aadhaarFile: aadhaarB64,
+      marksheetFile: marksheetB64,
+      photoFile: photoB64,
+      aadhaarFileName: files.aadhaar.name,
+      marksheetFileName: files.marksheet.name,
+      photoFileName: files.photo.name,
+      aadhaarMimeType: files.aadhaar.type,
+      marksheetMimeType: files.marksheet.type,
+      photoMimeType: files.photo.type
+    });
+
+    if (result.success) {
+      // Show thank you
+      document.getElementById('thankYouName').textContent = result.data.studentName;
+      document.getElementById('thankYouCourse').textContent = result.data.course;
+      document.getElementById('thankYouStudentId').textContent = result.data.studentId;
+      document.getElementById('thankYouPrice').textContent = result.data.price;
+
+      document.getElementById('register').classList.add('hidden');
+      document.getElementById('thank-you').classList.remove('hidden');
+      document.getElementById('thank-you').scrollIntoView({ behavior: 'smooth' });
+      form.reset();
+    } else {
+      alert('Registration failed: ' + (result.error || 'Unknown error'));
+    }
+  } catch (err) {
+    console.error(err);
+    alert('Error during registration: ' + err.message);
+  } finally {
+    hideLoading();
+  }
+});
+
+function generateStudentId(course) {
+    const year = new Date().getFullYear();
+    const random = Math.floor(Math.random() * 10000).toString().padStart(4, '0');
+    const courseCode = course.substring(0, 3).toUpperCase();
+    return `TFI${year}${courseCode}${random}`;
+}
+
+// ========================================
+// CERTIFICATE VERIFICATION
+// ========================================
+
+// document.getElementById('verifyForm').addEventListener('submit', async function(e) {
+//     e.preventDefault();
+    
+//     showLoading();
+    
+//     const studentId = document.getElementById('verifyStudentId').value;
+//     const mobile = document.getElementById('verifyMobile').value;
+//     const resultDiv = document.getElementById('verifyResult');
+    
+//     try {
+//         // In production, this would call the API
+//         // For demo, we'll simulate verification
+//         await new Promise(resolve => setTimeout(resolve, 1500));
+        
+//         // Demo: Simulate a successful verification for demo data
+//         if (studentId.startsWith('TFI') && mobile.length === 10) {
+//             const course = coursesData[Math.floor(Math.random() * coursesData.length)];
+            
+//             resultDiv.innerHTML = `
+//                 <div class="bg-green-50 border border-green-200 rounded-2xl p-6">
+//                     <div class="flex items-center mb-4">
+//                         <div class="w-12 h-12 bg-green-500 rounded-full flex items-center justify-center mr-4">
+//                             <i class="fas fa-check text-white text-xl"></i>
+//                         </div>
+//                         <div>
+//                             <h3 class="font-heading font-bold text-xl text-green-700">Certificate Verified!</h3>
+//                             <p class="font-body text-green-600">This certificate is valid and authentic.</p>
+//                         </div>
+//                     </div>
+//                     <div class="grid grid-cols-2 gap-4 mt-4">
+//                         <div>
+//                             <p class="font-body text-sm text-gray-500">Student ID</p>
+//                             <p class="font-heading font-semibold text-black">${studentId}</p>
+//                         </div>
+//                         <div>
+//                             <p class="font-body text-sm text-gray-500">Course</p>
+//                             <p class="font-heading font-semibold text-black">${course.fullName}</p>
+//                         </div>
+//                         <div>
+//                             <p class="font-body text-sm text-gray-500">Status</p>
+//                             <p class="font-heading font-semibold text-green-600">Completed</p>
+//                         </div>
+//                         <div>
+//                             <p class="font-body text-sm text-gray-500">Issue Date</p>
+//                             <p class="font-heading font-semibold text-black">${new Date().toLocaleDateString('en-IN')}</p>
+//                         </div>
+//                     </div>
+//                 </div>
+//             `;
+//         } else {
+//             resultDiv.innerHTML = `
+//                 <div class="bg-red-50 border border-red-200 rounded-2xl p-6">
+//                     <div class="flex items-center mb-4">
+//                         <div class="w-12 h-12 bg-red-500 rounded-full flex items-center justify-center mr-4">
+//                             <i class="fas fa-times text-white text-xl"></i>
+//                         </div>
+//                         <div>
+//                             <h3 class="font-heading font-bold text-xl text-red-700">Verification Failed</h3>
+//                             <p class="font-body text-red-600">Unable to verify certificate.</p>
+//                         </div>
+//                     </div>
+//                     <div class="bg-red-100 rounded-xl p-4">
+//                         <p class="font-body text-red-700">
+//                             <i class="fas fa-exclamation-circle mr-2"></i>
+//                             <strong>Error:</strong> ${studentId.startsWith('TFI') ? 'Invalid mobile number' : 'Invalid Student ID format. ID must start with TFI'}
+//                         </p>
+//                     </div>
+//                 </div>
+//             `;
+//         }
+        
+//         resultDiv.classList.remove('hidden');
+        
+//     } catch (error) {
+//         resultDiv.innerHTML = `
+//             <div class="bg-red-50 border border-red-200 rounded-2xl p-6">
+//                 <h3 class="font-heading font-bold text-xl text-red-700 mb-2">Error</h3>
+//                 <p class="font-body text-red-600">${error.message}</p>
+//             </div>
+//         `;
+//         resultDiv.classList.remove('hidden');
+//     }
+    
+//     hideLoading();
+// });
+document.getElementById('verifyForm').addEventListener('submit', async function(e) {
+  e.preventDefault();
+  const studentId = document.getElementById('verifyStudentId').value;
+  const mobile = document.getElementById('verifyMobile').value;
+
+  const result = await apiCall('verifyCertificate', { studentId, mobile });
+  const resultDiv = document.getElementById('verifyResult');
+
+  if (result.success) {
+    resultDiv.innerHTML = `
+      <div class="bg-green-50 border border-green-200 rounded-2xl p-6">
+        <div class="flex items-center mb-4">
+          <div class="w-12 h-12 bg-green-500 rounded-full flex items-center justify-center mr-4">
+            <i class="fas fa-check text-white text-xl"></i>
+          </div>
+          <div>
+            <h3 class="font-heading font-bold text-xl text-green-700">Certificate Verified!</h3>
+            <p class="font-body text-green-600">This certificate is valid and authentic.</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-4 mt-4">
+          <div><p class="font-body text-sm text-gray-500">Student ID</p><p class="font-heading font-semibold text-black">${studentId}</p></div>
+          <div><p class="font-body text-sm text-gray-500">Course</p><p class="font-heading font-semibold text-black">${result.data.course}</p></div>
+          <div><p class="font-body text-sm text-gray-500">Status</p><p class="font-heading font-semibold text-green-600">Completed</p></div>
+          <div><p class="font-body text-sm text-gray-500">Issue Date</p><p class="font-heading font-semibold text-black">${result.data.issueDate || 'N/A'}</p></div>
+        </div>
+      </div>
+    `;
+  } else {
+    resultDiv.innerHTML = `
+      <div class="bg-red-50 border border-red-200 rounded-2xl p-6">
+        <h3 class="font-heading font-bold text-xl text-red-700">Verification Failed</h3>
+        <p class="font-body text-red-600">${result.error || 'Invalid credentials'}</p>
+      </div>
+    `;
+  }
+  resultDiv.classList.remove('hidden');
+});
+
+// ========================================
+// STUDENT VERIFICATION
+// ========================================
+
+document.getElementById('studentVerifyForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    
+    showLoading();
+    
+    const studentId = document.getElementById('studentVerifyId').value;
+    const resultDiv = document.getElementById('studentResult');
+    
+    try {
+        // In production, this would call the API
+        await new Promise(resolve => setTimeout(resolve, 1500));
+        
+        if (studentId.startsWith('TFI')) {
+            const course = coursesData[Math.floor(Math.random() * coursesData.length)];
+            
+            resultDiv.innerHTML = `
+                <div class="bg-purple-50 border border-purple-200 rounded-2xl p-6">
+                    <h3 class="font-heading font-bold text-xl text-black mb-4">Student Details</h3>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <p class="font-body text-sm text-gray-500">Student ID</p>
+                            <p class="font-heading font-semibold text-cyberPurple">${studentId}</p>
+                        </div>
+                        <div>
+                            <p class="font-body text-sm text-gray-500">Course</p>
+                            <p class="font-heading font-semibold text-black">${course.fullName}</p>
+                        </div>
+                        <div>
+                            <p class="font-body text-sm text-gray-500">Status</p>
+                            <p class="font-heading font-semibold text-green-600">Active</p>
+                        </div>
+                        <div>
+                            <p class="font-body text-sm text-gray-500">Enrollment Date</p>
+                            <p class="font-heading font-semibold text-black">${new Date().toLocaleDateString('en-IN')}</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+        } else {
+            resultDiv.innerHTML = `
+                <div class="bg-red-50 border border-red-200 rounded-2xl p-6">
+                    <h3 class="font-heading font-bold text-xl text-red-700">Student Not Found</h3>
+                    <p class="font-body text-red-600">Invalid Student ID. Please check and try again.</p>
+                </div>
+            `;
+        }
+        
+        resultDiv.classList.remove('hidden');
+        
+    } catch (error) {
+        resultDiv.innerHTML = `
+            <div class="bg-red-50 border border-red-200 rounded-2xl p-6">
+                <h3 class="font-heading font-bold text-xl text-red-700">Error</h3>
+                <p class="font-body text-red-600">${error.message}</p>
+            </div>
+        `;
+        resultDiv.classList.remove('hidden');
+    }
+    
+    hideLoading();
+});
+
+// ========================================
+// ID CARD GENERATION
+// ========================================
+
+// document.getElementById('idCardForm').addEventListener('submit', async function(e) {
+//     e.preventDefault();
+    
+//     showLoading();
+    
+//     const studentId = document.getElementById('idCardStudentId').value;
+    
+//     try {
+//         // In production, this would call the API
+//         await new Promise(resolve => setTimeout(resolve, 1500));
+        
+//         if (studentId.startsWith('TFI')) {
+//             const course = coursesData[Math.floor(Math.random() * coursesData.length)];
+            
+//             // Update ID card details
+//             document.getElementById('idCardId').textContent = studentId;
+//             document.getElementById('idCardName').textContent = 'Demo Student';
+//             document.getElementById('idCardCourse').textContent = course.name;
+//             document.getElementById('idCardMobile').textContent = '+91 8825164657';
+            
+//             // Calculate expiry date (1 year from now)
+//             const expiryDate = new Date();
+//             expiryDate.setFullYear(expiryDate.getFullYear() + 1);
+//             document.getElementById('idCardValid').textContent = expiryDate.toLocaleDateString('en-IN');
+            
+//             // Show ID card section
+//             document.getElementById('idCardDisplay').classList.remove('hidden');
+            
+//         } else {
+//             alert('Invalid Student ID. ID must start with TFI');
+//         }
+        
+//     } catch (error) {
+//         alert('Error generating ID card: ' + error.message);
+//     }
+    
+//     hideLoading();
+// });
+document.getElementById('idCardForm').addEventListener('submit', async function(e) {
+  e.preventDefault();
+  const studentId = document.getElementById('idCardStudentId').value.trim();
+  if (!studentId) return alert('Enter Student ID');
+
+  showLoading();
+  const result = await apiCall('getStudentDetails', { studentId });
+  const display = document.getElementById('idCardDisplay');
+
+  if (result.success) {
+    const s = result.data;
+    document.getElementById('idCardId').textContent = s.studentId;
+    document.getElementById('idCardName').textContent = s.studentName;
+    document.getElementById('idCardCourse').textContent = s.course;
+    document.getElementById('idCardMobile').textContent = s.mobile;
+    document.getElementById('idCardValid').textContent = s.validTill || 'N/A';
+    
+    // Set photo if available
+    const photoEl = document.getElementById('idCardPhoto');
+    if (s.photoFile && s.photoFile.startsWith('http')) {
+      photoEl.src = s.photoFile;
+    } else {
+      photoEl.src = 'https://via.placeholder.com/150?text=No+Photo';
+    }
+
+    // Generate QR (optional: use Google Charts API)
+    const qrUrl = `https://chart.googleapis.com/chart?cht=qr&chs=150x150&chl=${encodeURIComponent(studentId)}&choe=UTF-8`;
+    document.getElementById('idCardQr').src = qrUrl;
+
+    display.classList.remove('hidden');
+  } else {
+    alert('Student not found: ' + (result.error || 'Invalid ID'));
+  }
+  hideLoading();
+});
+
+// Close modal on outside click
+window.onclick = function(event) {
+    const modal = document.getElementById('courseModal');
+    if (event.target === modal) {
+        modal.style.display = 'none';
+    }
+}
+
+// ========================================
+// TEACHER ID CARD GENERATION
+// ========================================
+document.getElementById('teacherIdCardForm')?.addEventListener('submit', async function(e) {
+  e.preventDefault();
+  showLoading();
+  const teacherId = document.getElementById('teacherIdCardId').value;
+  try {
+    // In production, call backend API
+    const response = await fetch(SCRIPT_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        action: 'getTeacherDetails',
+        data: { teacherId }
+      })
+    });
+
+    // For demo only – simulate success
+    await new Promise(resolve => setTimeout(resolve, 1500));
+    
+    if (teacherId.startsWith('TFIT')) {
+      // Mock teacher data
+      document.getElementById('teacherIdCardId').textContent = teacherId;
+      document.getElementById('teacherIdCardName').textContent = 'Demo Teacher';
+      document.getElementById('teacherIdCardSubjects').textContent = 'Web Development, AI';
+      document.getElementById('teacherIdCardMobile').textContent = '+91 8825164657';
+      
+      const expiryDate = new Date();
+      expiryDate.setFullYear(expiryDate.getFullYear() + 2); // Valid 2 years
+      document.getElementById('teacherIdCardValid').textContent = expiryDate.toLocaleDateString('en-IN');
+      
+      document.getElementById('teacherIdCardDisplay').classList.remove('hidden');
+    } else {
+      alert('Invalid Teacher ID. Must start with TFIT.');
+    }
+  } catch (error) {
+    console.error('Error fetching teacher details:', error);
+    alert('Failed to load teacher details.');
+  }
+  hideLoading();
+});
+
+// ========================================
+// INITIALIZE
+// ========================================
+
+document.addEventListener('DOMContentLoaded', function() {
+    loadCourses();
+    handleScrollAnimations();
+});
+
+// back to top
+// Back to Top Button Logic
+const backToTopBtn = document.getElementById('backToTopBtn');
+
+window.addEventListener('scroll', () => {
+  if (window.scrollY > 300) {
+    backToTopBtn.classList.remove('opacity-0', 'invisible');
+    backToTopBtn.classList.add('opacity-100', 'visible');
+  } else {
+    backToTopBtn.classList.remove('opacity-100', 'visible');
+    backToTopBtn.classList.add('opacity-0', 'invisible');
+  }
+});
+
+backToTopBtn.addEventListener('click', () => {
+  window.scrollTo({
+    top: 0,
+    behavior: 'smooth'
+  });
+});
+
+
+// ========================================
+// TECHILY FLY INSTITUTE - GOOGLE APPS SCRIPT
+// Backend API for Institute Website
+// ========================================
+
+// Configuration
+const SPREADSHEET_ID = '1UMkYy4eVt8v5tIjETIwOYAstG1f_WSvJ0q-TO4W2pYI'; // Replace with your Google Sheet ID
+const DRIVE_FOLDER_ID = '117pwqkKh8TwdChtwhxuyy1MC93MybPez'; // Replace with your Drive folder ID
+
+// Sheet Names
+const SHEETS = {
+    COURSES: 'Courses',
+    STUDENTS: 'Students',
+    CERTIFICATES: 'Certificates',
+    TEACHERS: 'Teachers'
+};
+
+// ========================================
+// MAIN ROUTER
+// ========================================
+
+function doPost(e) {
+    try {
+        const data = JSON.parse(e.postData.contents);
+        const action = data.action;
+        const params = data.data || {};
+        
+        let result;
+        
+        switch (action) {
+            case 'getCourses':
+                result = getCourses();
+                break;
+            case 'registerStudent':
+                result = registerStudent(params);
+                break;
+            case 'uploadFile':
+                result = uploadFile(params);
+                break;
+            case 'verifyCertificate':
+                result = verifyCertificate(params);
+                break;
+            case 'verifyStudent':
+                result = verifyStudent(params);
+                break;
+            case 'getStudentDetails':
+                result = getStudentDetails(params);
+                break;
+                case 'getTeacherDetails':
+  result = getTeacherDetails(params);
+  break;
+            case 'generateCertificate':
+                result = generateCertificate(params);
+                break;
+            default:
+                result = {
+                    success: false,
+                    error: 'Invalid action'
+                };
+        }
+        
+        return ContentService.createTextOutput(JSON.stringify(result))
+            .setMimeType(ContentService.MimeType.JSON);
+            
+    } catch (error) {
+        return ContentService.createTextOutput(JSON.stringify({
+            success: false,
+            error: error.toString()
+        })).setMimeType(ContentService.MimeType.JSON);
+    }
+}
+
+// ========================================
+// COURSES API
+// ========================================
+
+function getCourses() {
+    console.log("Fetching courses from sheet:", SHEETS.COURSES);
+    try {
+        const sheet = SpreadsheetApp.openById(SPREADSHEET_ID).getSheetByName(SHEETS.COURSES);
+        if (!sheet) {
+      console.error("Sheet not found:", SHEETS.COURSES);
+      return { success: false, error: "Courses sheet missing" };
+    }
+        const data = sheet.getDataRange().getValues();
+        
+        // Skip header row
+        const headers = data[0];
+        const courses = [];
+        
+        for (let i = 1; i < data.length; i++) {
+            const course = {};
+            headers.forEach((header, index) => {
+                course[header] = data[i][index];
+            });
+            courses.push(course);
+        }
+        
+        return {
+            success: true,
+            data: courses
+        };
+        
+    } catch (error) {
+      console.error("getCourses error:", error.toString());
+        return {
+            success: false,
+            error: error.toString()
+        };
+    }
+}
+
+// ========================================
+// STUDENT REGISTRATION API
+// ========================================
+
+// function registerStudent(params) {
+//     try {
+//         const sheet = SpreadsheetApp.openById(SPREADSHEET_ID).getSheetByName(SHEETS.STUDENTS);
+        
+//         // Generate unique Student ID
+//         const studentId = generateStudentId(params.course);
+        
+//         // Get current date and time
+//         const now = new Date();
+//         const registrationDate = Utilities.formatDate(now, Session.getScriptTimeZone(), 'yyyy-MM-dd HH:mm:ss');
+        
+//         // Calculate expiry date (1 year from registration)
+//         const expiryDate = new Date(now);
+//         expiryDate.setFullYear(expiryDate.getFullYear() + 1);
+//         const validTill = Utilities.formatDate(expiryDate, Session.getScriptTimeZone(), 'yyyy-MM-dd');
+        
+//         // Prepare student data
+//         const studentData = {
+//             studentId: studentId,
+//             studentName: params.studentName,
+//             fatherName: params.fatherName,
+//             motherName: params.motherName,
+//             mobile: params.mobile,
+//             email: params.email,
+//             dob: params.dob,
+//             qualification: params.qualification,
+//             course: params.course,
+//             address: params.address,
+//             aadhaarFile: params.aadhaarFile || '',
+//             marksheetFile: params.marksheetFile || '',
+//             photoFile: params.photoFile || '',
+//             registrationDate: registrationDate,
+//             status: 'Active',
+//             validTill: validTill,
+//             paymentStatus: 'Pending',
+//             certificateIssued: false
+//         };
+        
+//         // Get sheet headers
+//         const headers = sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0];
+        
+//         // Prepare row data in correct order
+//         const rowData = headers.map(header => studentData[header] || '');
+        
+//         // Append to sheet
+//         sheet.appendRow(rowData);
+        
+//         // Get course price
+//         const coursePrice = getCoursePrice(params.course);
+        
+//         return {
+//             success: true,
+//             data: {
+//                 studentId: studentId,
+//                 studentName: studentData.studentName,
+//                 course: studentData.course,
+//                 price: coursePrice,
+//                 validTill: validTill,
+//                 message: 'Registration successful'
+//             }
+//         };
+        
+//     } catch (error) {
+//         return {
+//             success: false,
+//             error: error.toString()
+//         };
+//     }
+// }
+
+function registerStudent(params) {
+  try {
+    // === UPLOAD FILES FIRST ===
+    let aadhaarUrl = '', marksheetUrl = '', photoUrl = '';
+
+    if (params.aadhaarFile) {
+      const aadhaarRes = uploadFile({
+        fileData: params.aadhaarFile,
+        mimeType: params.aadhaarMimeType || 'application/pdf',
+        fileName: params.aadhaarFileName || 'aadhaar.pdf'
+      });
+      if (aadhaarRes.success) aadhaarUrl = aadhaarRes.data.fileUrl;
+    }
+
+    if (params.marksheetFile) {
+      const marksheetRes = uploadFile({
+        fileData: params.marksheetFile,
+        mimeType: params.marksheetMimeType || 'application/pdf',
+        fileName: params.marksheetFileName || 'marksheet.pdf'
+      });
+      if (marksheetRes.success) marksheetUrl = marksheetRes.data.fileUrl;
+    }
+
+    if (params.photoFile) {
+      const photoRes = uploadFile({
+        fileData: params.photoFile,
+        mimeType: params.photoMimeType || 'image/jpeg',
+        fileName: params.photoFileName || 'photo.jpg'
+      });
+      if (photoRes.success) photoUrl = photoRes.data.fileUrl;
+    }
+
+    // === PROCEED WITH REGISTRATION ===
+    const sheet = SpreadsheetApp.openById(SPREADSHEET_ID).getSheetByName(SHEETS.STUDENTS);
+    const studentId = generateStudentId(params.course);
+    const now = new Date();
+    const registrationDate = Utilities.formatDate(now, Session.getScriptTimeZone(), 'yyyy-MM-dd HH:mm:ss');
+    const expiryDate = new Date(now.setFullYear(now.getFullYear() + 1));
+    const validTill = Utilities.formatDate(expiryDate, Session.getScriptTimeZone(), 'yyyy-MM-dd');
+
+    const coursePrice = getCoursePrice(params.course);
+
+    const studentData = {
+      studentId: studentId,
+      studentName: params.studentName,
+      fatherName: params.fatherName,
+      motherName: params.motherName,
+      mobile: params.mobile,
+      email: params.email,
+      dob: params.dob,
+      qualification: params.qualification,
+      course: params.course,
+      address: params.address,
+      aadhaarFile: aadhaarUrl,
+      marksheetFile: marksheetUrl,
+      photoFile: photoUrl,
+      registrationDate: registrationDate,
+      status: 'Active',
+      validTill: validTill,
+      paymentStatus: 'Pending',
+      certificateIssued: false,
+      certificateIssueDate: ''
+    };
+
+    const headers = sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0];
+    const rowData = headers.map(header => studentData[header] || '');
+    sheet.appendRow(rowData);
+
+    return {
+      success: true,
+      data: {
+        studentId: studentId,
+        studentName: params.studentName,
+        course: params.course,
+        price: coursePrice,
+        validTill: validTill
+      }
+    };
+  } catch (error) {
+    return {
+      success: false,
+      error: error.toString()
+    };
+  }
+}
+
+function generateStudentId(course) {
+    const year = new Date().getFullYear();
+    const courseCode = course.substring(0, 3).toUpperCase();
+    
+    // Get existing students count
+    const sheet = SpreadsheetApp.openById(SPREADSHEET_ID).getSheetByName(SHEETS.STUDENTS);
+    const lastRow = sheet.getLastRow();
+    const count = lastRow;
+    
+    const random = Math.floor(Math.random() * 1000).toString().padStart(3, '0');
+    
+    return `TFI${year}${courseCode}${count}${random}`;
+}
+
+function getCoursePrice(courseName) {
+    try {
+        const sheet = SpreadsheetApp.openById(SPREADSHEET_ID).getSheetByName(SHEETS.COURSES);
+        const data = sheet.getDataRange().getValues();
+        
+        for (let i = 1; i < data.length; i++) {
+            if (data[i][0] === courseName) { // Assuming course name is in column 1
+                return `₹${data[i][4]} / ${data[i][5]}`; // Price and unit
+            }
+        }
+        
+        return '₹1000 / Month'; // Default
+        
+    } catch (error) {
+        return '₹1000 / Month';
+    }
+}
+
+// ========================================
+// FILE UPLOAD API
+// ========================================
+
+function uploadFile(params) {
+    try {
+        const folder = DriveApp.getFolderById(DRIVE_FOLDER_ID);
+        const mimeType = params.mimeType;
+        const fileName = params.fileName;
+        const fileData = params.fileData; // Base64 encoded
+        
+        // Decode base64 data
+        const decoded = Utilities.base64Decode(fileData);
+        const blob = Utilities.newBlob(decoded, mimeType, fileName);
+        
+        // Upload to Drive
+        const file = folder.createFile(blob);
+        const fileUrl = file.getUrl();
+        const fileId = file.getId();
+        
+        return {
+            success: true,
+            data: {
+                fileId: fileId,
+                fileUrl: fileUrl,
+                fileName: fileName
+            }
+        };
+        
+    } catch (error) {
+        return {
+            success: false,
+            error: error.toString()
+        };
+    }
+}
+
+// ========================================
+// CERTIFICATE VERIFICATION API
+// ========================================
+
+function verifyCertificate(params) {
+    try {
+        const sheet = SpreadsheetApp.openById(SPREADSHEET_ID).getSheetByName(SHEETS.STUDENTS);
+        const data = sheet.getDataRange().getValues();
+        
+        const studentId = params.studentId;
+        const mobile = params.mobile;
+        
+        for (let i = 1; i < data.length; i++) {
+            const row = data[i];
+            const rowStudentId = row[0]; // Assuming student ID is in column 1
+            const rowMobile = row[4]; // Assuming mobile is in column 5
+            
+            if (rowStudentId === studentId) {
+                if (rowMobile === mobile) {
+                    // Check if certificate is issued
+                    const certificateIssued = row[14]; // Assuming certificateIssued is in column 15
+                    
+                    if (certificateIssued === true || certificateIssued === 'TRUE' || certificateIssued === 'Yes') {
+                        return {
+                            success: true,
+                            data: {
+                                studentId: rowStudentId,
+                                studentName: row[1],
+                                course: row[8],
+                                status: 'Completed',
+                                certificateIssued: true,
+                                issueDate: row[13] // Assuming certificate issue date
+                            }
+                        };
+                    } else {
+                        return {
+                            success: false,
+                            error: 'Certificate not yet issued. Course is in progress or pending completion.',
+                            field: 'certificate'
+                        };
+                    }
+                } else {
+                    return {
+                        success: false,
+                        error: 'Mobile number does not match our records.',
+                        field: 'mobile'
+                    };
+                }
+            }
+        }
+        
+        return {
+            success: false,
+            error: 'Student ID not found in our records.',
+            field: 'studentId'
+        };
+        
+    } catch (error) {
+        return {
+            success: false,
+            error: error.toString()
+        };
+    }
+}
+
+// ========================================
+// STUDENT VERIFICATION API
+// ========================================
+
+function verifyStudent(params) {
+    try {
+        const sheet = SpreadsheetApp.openById(SPREADSHEET_ID).getSheetByName(SHEETS.STUDENTS);
+        const data = sheet.getDataRange().getValues();
+        
+        const studentId = params.studentId;
+        
+        for (let i = 1; i < data.length; i++) {
+            const row = data[i];
+            const rowStudentId = row[0];
+            
+            if (rowStudentId === studentId) {
+                return {
+                    success: true,
+                    data: {
+                        studentId: rowStudentId,
+                        studentName: row[1],
+                        fatherName: row[2],
+                        motherName: row[3],
+                        mobile: row[4],
+                        email: row[5],
+                        course: row[8],
+                        registrationDate: row[11],
+                        status: row[12],
+                        validTill: row[13]
+                    }
+                };
+            }
+        }
+        
+        return {
+            success: false,
+            error: 'Student ID not found in our records.'
+        };
+        
+    } catch (error) {
+        return {
+            success: false,
+            error: error.toString()
+        };
+    }
+}
+
+// ========================================
+// GET STUDENT DETAILS API
+// ========================================
+
+function getStudentDetails(params) {
+    try {
+        const sheet = SpreadsheetApp.openById(SPREADSHEET_ID).getSheetByName(SHEETS.STUDENTS);
+        const data = sheet.getDataRange().getValues();
+        
+        const studentId = params.studentId;
+        
+        for (let i = 1; i < data.length; i++) {
+            const row = data[i];
+            const rowStudentId = row[0];
+            
+            if (rowStudentId === studentId) {
+                const headers = sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0];
+                const student = {};
+                
+                headers.forEach((header, index) => {
+                    student[header] = row[index];
+                });
+                
+                return {
+                    success: true,
+                    data: student
+                };
+            }
+        }
+        
+        return {
+            success: false,
+            error: 'Student ID not found in our records.'
+        };
+        
+    } catch (error) {
+        return {
+            success: false,
+            error: error.toString()
+        };
+    }
+}
+
+// ========================================
+// GET Teacher DETAILS API
+// ========================================
+function getTeacherDetails(params) {
+  try {
+    const sheet = SpreadsheetApp.openById(SPREADSHEET_ID).getSheetByName(SHEETS.TEACHERS);
+    const data = sheet.getDataRange().getValues();
+    const headers = data[0];
+    const teacherId = params.teacherId;
+
+    for (let i = 1; i < data.length; i++) {
+      if (data[i][0] === teacherId) { // Assuming Teacher ID is column A
+        const teacher = {};
+        headers.forEach((header, idx) => {
+          teacher[header] = data[i][idx];
+        });
+        return {
+          success: true,
+          data: teacher
+        };
+      }
+    }
+
+    return {
+      success: false,
+      error: 'Teacher ID not found.'
+    };
+  } catch (error) {
+    return {
+      success: false,
+      error: error.toString()
+    };
+  }
+}
+
+// ========================================
+// CERTIFICATE GENERATION API
+// ========================================
+
+function generateCertificate(params) {
+    try {
+        const sheet = SpreadsheetApp.openById(SPREADSHEET_ID).getSheetByName(SHEETS.CERTIFICATES);
+        const studentsSheet = SpreadsheetApp.openById(SPREADSHEET_ID).getSheetByName(SHEETS.STUDENTS);
+        
+        const studentId = params.studentId;
+        
+        // Verify student exists and is eligible
+        const studentData = getStudentDetails({ studentId: studentId });
+        
+        if (!studentData.success) {
+            return {
+                success: false,
+                error: 'Student not found'
+            };
+        }
+        
+        // Generate certificate ID
+        const certificateId = generateCertificateId(studentId);
+        
+        // Get current date
+        const issueDate = Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'yyyy-MM-dd');
+        
+        // Prepare certificate data
+        const certificateData = {
+            certificateId: certificateId,
+            studentId: studentId,
+            studentName: studentData.data.studentName,
+            course: studentData.data.course,
+            issueDate: issueDate,
+            status: 'Issued'
+        };
+        
+        // Append to certificates sheet
+        sheet.appendRow(Object.values(certificateData));
+        
+        // Update student sheet to mark certificate as issued
+        const studentSheet = SpreadsheetApp.openById(SPREADSHEET_ID).getSheetByName(SHEETS.STUDENTS);
+        const studentDataRange = studentSheet.getDataRange().getValues();
+        
+        for (let i = 1; i < studentDataRange.length; i++) {
+            if (studentDataRange[i][0] === studentId) {
+                studentSheet.getRange(i + 1, 15).setValue(true); // certificateIssued column
+                studentSheet.getRange(i + 1, 16).setValue(issueDate); // certificateIssueDate column
+                break;
+            }
+        }
+        
+        return {
+            success: true,
+            data: {
+                certificateId: certificateId,
+                message: 'Certificate generated successfully'
+            }
+        };
+        
+    } catch (error) {
+        return {
+            success: false,
+            error: error.toString()
+        };
+    }
+}
+
+function generateCertificateId(studentId) {
+    const year = new Date().getFullYear();
+    const random = Math.floor(Math.random() * 10000).toString().padStart(4, '0');
+    return `CRT${year}${studentId.substring(3)}${random}`;
+}
+
+// ========================================
+// SETUP HELPER FUNCTIONS
+// ========================================
+
+function setupSheets() {
+    const spreadsheet = SpreadsheetApp.openById(SPREADSHEET_ID);
+    
+    // Create sheets if they don't exist
+    Object.values(SHEETS).forEach(sheetName => {
+        let sheet = spreadsheet.getSheetByName(sheetName);
+        if (!sheet) {
+            sheet = spreadsheet.insertSheet(sheetName);
+        }
+    });
+    
+    // Setup Courses sheet
+    setupCoursesSheet(spreadsheet.getSheetByName(SHEETS.COURSES));
+    
+    // Setup Students sheet
+    setupStudentsSheet(spreadsheet.getSheetByName(SHEETS.STUDENTS));
+    
+    // Setup Certificates sheet
+    setupCertificatesSheet(spreadsheet.getSheetByName(SHEETS.CERTIFICATES));
+    
+    // Setup Teachers sheet
+    setupTeachersSheet(spreadsheet.getSheetByName(SHEETS.TEACHERS));
+}
+
+function setupCoursesSheet(sheet) {
+    sheet.clear();
+    const headers = [
+        'name', 'fullName', 'description', 'duration', 'durationUnit',
+        'price', 'priceUnit', 'image', 'lessons', 'projects',
+        'quizzes', 'featured', 'active'
+    ];
+    sheet.appendRow(headers);
+    
+    // Add sample courses
+    const courses = [
+        ['BCC', 'Basic Computer Course', 'Learn fundamental computer operations, MS Office, internet usage.', '3', 'Months', 1000, 'Per Month', '', 'Computer Basics,MS Word,MS Excel', 'Resume,Budget', 5, true, true],
+        ['DCA', 'Diploma in Computer Applications', 'Comprehensive course covering computer fundamentals and programming.', '6', 'Months', 1500, 'Per Month', '', 'C Programming,HTML/CSS,Database', 'Website,Database', 8, true, true],
+        ['ADCA', 'Advanced Diploma in Computer Applications', 'Advanced level course covering software development and networking.', '12', 'Months', 2000, 'Per Month', '', 'Web Development,Networking,Security', 'Full-stack Project,Network Setup', 12, true, true],
+        ['Accounting', 'Computer Accounting', 'Master accounting principles with Tally and GST.', '3', 'Months', 1200, 'Per Month', '', 'Accounting,Tally,GST', 'Company Accounts,GST Returns', 6, false, true],
+        ['Networking', 'Computer Networking', 'Learn network fundamentals, protocols, and security.', '6', 'Months', 2000, 'Per Month', '', 'Network Fundamentals,TCP/IP,Security', 'Network Design,LAN Setup', 10, false, true],
+        ['Graphic Designing', 'Professional Graphic Design', 'Master visual design using Photoshop and Illustrator.', '4', 'Months', 1800, 'Per Month', '', 'Design Principles,Photoshop,Illustrator', 'Logo,Brochure', 8, false, true],
+        ['Video Editing', 'Professional Video Editing', 'Learn video editing and post-production techniques.', '4', 'Months', 1800, 'Per Month', '', 'Video Fundamentals,Premiere Pro,Effects', 'YouTube Video,Short Film', 6, false, true],
+        ['Digital Marketing', 'Digital Marketing Mastery', 'Complete digital marketing including SEO and Social Media.', '6', 'Months', 2500, 'Per Month', '', 'SEO,Google Ads,Social Media', 'SEO Campaign,Ad Campaign', 10, true, true],
+        ['Website Design & Development', 'Full Stack Web Development', 'Build modern websites using React and Node.js.', '8', 'Months', 3000, 'Per Month', '', 'HTML/CSS,JavaScript,React,Node.js', 'Portfolio,E-commerce', 15, true, true],
+        ['Mobile App Design & Development', 'Mobile App Development', 'Build native and cross-platform mobile applications.', '8', 'Months', 3000, 'Per Month', '', 'Mobile UI/UX,Flutter,React Native', 'E-commerce App,Social App', 12, false, true],
+        ['AI & Automation', 'Artificial Intelligence & Automation', 'Learn AI fundamentals, machine learning, and automation.', '6', 'Months', 3500, 'Per Month', '', 'AI Fundamentals,Python,Machine Learning', 'AI Chatbot,ML Model', 10, true, true]
+    ];
+    
+    courses.forEach(course => sheet.appendRow(course));
+}
+
+function setupStudentsSheet(sheet) {
+    sheet.clear();
+    const headers = [
+        'studentId', 'studentName', 'fatherName', 'motherName', 'mobile',
+        'email', 'dob', 'qualification', 'course', 'address',
+        'aadhaarFile', 'marksheetFile', 'photoFile', 'registrationDate',
+        'status', 'validTill', 'paymentStatus', 'certificateIssued',
+        'certificateIssueDate'
+    ];
+    sheet.appendRow(headers);
+}
+
+function setupCertificatesSheet(sheet) {
+    sheet.clear();
+    const headers = [
+        'certificateId', 'studentId', 'studentName', 'course', 'issueDate', 'status'
+    ];
+    sheet.appendRow(headers);
+}
+
+function setupTeachersSheet(sheet) {
+    sheet.clear();
+    const headers = [
+        'teacherId', 'teacherName', 'mobile', 'email', 'subjects',
+        'qualification', 'experience', 'joiningDate', 'status', 'photoFile'
+    ];
+    sheet.appendRow(headers);
+}
+
+// ========================================
+// DEPLOYMENT INSTRUCTIONS
+// ========================================
+
+/*
+DEPLOYMENT STEPS:
+
+1. CREATE GOOGLE SHEET:
+   - Go to sheets.google.com
+   - Create a new sheet named "Techily Fly Institute Database"
+   - Copy the Spreadsheet ID from URL
+   - Update SPREADSHEET_ID in this script
+
+2. CREATE GOOGLE DRIVE FOLDER:
+   - Go to drive.google.com
+   - Create a folder named "Techily Fly Institute Files"
+   - Copy the Folder ID from URL
+   - Update DRIVE_FOLDER_ID in this script
+
+3. SETUP SHEETS:
+   - Run the setupSheets() function
+   - This will create all required sheets with headers
+   - Add your course data to the Courses sheet
+
+4. DEPLOY AS WEB APP:
+   - Go to Extensions > Apps Script
+   - Click Deploy > New deployment
+   - Select type: Web app
+   - Description: "Techily Fly Institute API"
+   - Execute as: Me
+   - Who has access: Anyone
+   - Click Deploy
+   - Copy the Web App URL
+   - Update SCRIPT_URL in script.js
+
+5. UPDATE FRONTEND:
+   - Replace YOUR_APPS_SCRIPT_WEB_APP_URL_HERE in script.js
+   - Test the website functionality
+
+6. CUSTOMIZE:
+   - Update course data in Google Sheets
+   - Add images to Google Drive and get shareable URLs
+   - Customize styling as needed
+
+7. TESTING:
+   - Test registration form
+   - Test certificate verification
+   - Test ID card generation
+   - Test all API endpoints
+
+NOTE: After deploying the Web App, it may take up to 30 seconds for changes to take effect.
+*/

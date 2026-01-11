@@ -1,0 +1,12 @@
+provide one page production ready complete code frontend + backend after added and fixes 
+add back to top arrow at left side.
+download id card option for students as well as teacher.
+all other other functionalities should work properly. 
+full website should be dynamic.
+provide .md file for complete step by step guides.
+all should be responsive which are i think.
+all students data should be stored after filling registration form and apart from student all data and files should be entered and stored manually.
+and call or fetch them automatically in realtime once use call via website.
+make this website lighter and faster and complete optimized for smooth running on slow connectivity also.
+
+provide complete codes and step by step guides for all steps in detailed explaination.
